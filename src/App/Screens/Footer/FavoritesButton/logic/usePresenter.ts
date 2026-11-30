@@ -1,5 +1,5 @@
-import { favoritesStore } from "../../../../../stores/FavoritesStore";
-import { userStore } from "../../../../../stores/UserStore";
+import { favoritesStore } from "@/stores/FavoritesStore";
+import { userStore } from "@/stores/UserStore";
 import type { FavoritesButtonProps } from "../types/FavoriteButtnProps";
 
 export function usePresenter({ isOpen, onToggle }: FavoritesButtonProps) {

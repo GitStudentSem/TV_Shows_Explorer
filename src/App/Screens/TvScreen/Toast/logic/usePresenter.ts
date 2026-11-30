@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { toastStore } from "../../../../../stores/ToastStore";
+import { toastStore } from "@/stores/ToastStore";
 import { getToastText } from "./getToastText";
 
 /** Строка въезжает около секунды, остальное время её читают. */

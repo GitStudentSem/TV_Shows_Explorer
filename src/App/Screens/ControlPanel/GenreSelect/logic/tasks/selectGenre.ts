@@ -1,8 +1,5 @@
-import { searchStore } from "../../../../../../stores/SearchStore";
-import {
-  type LoadShowsResult,
-  loadShows,
-} from "../../../../../../tasks/loadShows";
+import { searchStore } from "@/stores/SearchStore";
+import { type LoadShowsResult, loadShows } from "@/tasks/loadShows";
 
 /**
  * Выбрать жанр или снять фильтр (`null`). Страница прошлого фильтра к новому

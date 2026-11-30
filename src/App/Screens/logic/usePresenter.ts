@@ -1,4 +1,4 @@
-import { userStore } from "../../../stores/UserStore";
+import { userStore } from "@/stores/UserStore";
 import { useChannel } from "./useChannels";
 import { useSessionRestore } from "./useSessionRestore";
 import { useWarmUp } from "./useWarmUp";

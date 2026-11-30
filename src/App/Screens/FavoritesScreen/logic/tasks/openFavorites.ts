@@ -1,9 +1,9 @@
-import { favoritesPageStore } from "../../../../../stores/FavoritesPageStore";
-import { userStore } from "../../../../../stores/UserStore";
+import { favoritesPageStore } from "@/stores/FavoritesPageStore";
+import { userStore } from "@/stores/UserStore";
 import {
   type LoadFavoritesPageResult,
   loadFavoritesPage,
-} from "../../../../../tasks/loadFavoritesPage";
+} from "@/tasks/loadFavoritesPage";
 
 /**
  * Открыть канал «Избранное» с первой страницы. Пока канал был закрыт, в

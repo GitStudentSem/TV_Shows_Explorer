@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "../../../../../api/client";
+import type { ApiErrorCode } from "@/api/client";
 
 const ERROR_TEXT: Record<ApiErrorCode, string> = {
   network:

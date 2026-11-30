@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { searchStore } from "../../../../../stores/SearchStore";
+import { searchStore } from "@/stores/SearchStore";
 import { searchByTerm } from "./tasks/searchByTerm";
 
 const DEBOUNCE_MS = 370;

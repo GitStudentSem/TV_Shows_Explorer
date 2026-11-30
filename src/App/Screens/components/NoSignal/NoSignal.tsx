@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "../../../../api/client";
+import type { ApiErrorCode } from "@/api/client";
 import { OffAir } from "../OffAir/OffAir";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./NoSignal.module.css";

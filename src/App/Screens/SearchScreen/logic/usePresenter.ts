@@ -1,5 +1,5 @@
-import { searchStore } from "../../../../stores/SearchStore";
-import { loadShows } from "../../../../tasks/loadShows";
+import { searchStore } from "@/stores/SearchStore";
+import { loadShows } from "@/tasks/loadShows";
 import type { SearchScreenProps } from "../SearchScreen";
 
 export function usePresenter({ isWarmingUp }: SearchScreenProps) {

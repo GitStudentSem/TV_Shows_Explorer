@@ -1,5 +1,5 @@
-import { searchStore } from "../../../../../../stores/SearchStore";
-import type { LoadShowsResult } from "../../../../../../tasks/loadShows";
+import { searchStore } from "@/stores/SearchStore";
+import type { LoadShowsResult } from "@/tasks/loadShows";
 import { goToPage } from "./goToPage";
 
 export function goToNextPage(): Promise<LoadShowsResult> {

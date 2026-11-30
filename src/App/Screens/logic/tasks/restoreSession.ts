@@ -1,8 +1,8 @@
-import { fetchMe, hasToken } from "../../../../api/auth";
-import { type ApiErrorCode, toApiErrorCode } from "../../../../api/client";
-import { userStore } from "../../../../stores/UserStore";
-import { endSession } from "../../../../tasks/endSession";
-import { loadFavoriteIds } from "../../../../tasks/loadFavoriteIds";
+import { fetchMe, hasToken } from "@/api/auth";
+import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import { userStore } from "@/stores/UserStore";
+import { endSession } from "@/tasks/endSession";
+import { loadFavoriteIds } from "@/tasks/loadFavoriteIds";
 
 export interface RestoreSessionResult {
   error: ApiErrorCode | null;

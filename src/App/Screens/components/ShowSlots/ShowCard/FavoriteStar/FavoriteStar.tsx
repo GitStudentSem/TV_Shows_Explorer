@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
-import type { Show } from "../../../../../../api/shows";
-import { Glyph } from "../../../Glyph/Glyph";
+import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
+import type { Show } from "@/api/shows";
 import styles from "./FavoriteStar.module.css";
 import { usePresenter } from "./logic/usePresenter";
 

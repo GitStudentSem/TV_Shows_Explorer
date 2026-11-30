@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { OffAir } from "../../components/OffAir/OffAir";
+import { OffAir } from "@/App/Screens/components/OffAir/OffAir";
 import { usePresenter } from "./logic/usePresenter";
 
 /** Пустая выдача — тоже сбой канала, поэтому на экране профилактика. */

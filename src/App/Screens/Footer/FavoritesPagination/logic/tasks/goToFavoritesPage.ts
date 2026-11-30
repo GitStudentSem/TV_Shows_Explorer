@@ -1,8 +1,8 @@
-import { favoritesPageStore } from "../../../../../../stores/FavoritesPageStore";
+import { favoritesPageStore } from "@/stores/FavoritesPageStore";
 import {
   type LoadFavoritesPageResult,
   loadFavoritesPage,
-} from "../../../../../../tasks/loadFavoritesPage";
+} from "@/tasks/loadFavoritesPage";
 
 /**
  * Перейти на страницу избранного. Номер за пределами прижимаем к краю.

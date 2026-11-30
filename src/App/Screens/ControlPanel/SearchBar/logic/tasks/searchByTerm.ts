@@ -1,8 +1,5 @@
-import { searchStore } from "../../../../../../stores/SearchStore";
-import {
-  type LoadShowsResult,
-  loadShows,
-} from "../../../../../../tasks/loadShows";
+import { searchStore } from "@/stores/SearchStore";
+import { type LoadShowsResult, loadShows } from "@/tasks/loadShows";
 
 /**
  * Искать по новому запросу. Жанр и страница от прошлой выдачи больше не имеют
