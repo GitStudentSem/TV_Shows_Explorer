@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from "react-router";
 import { getLoginErrorText } from "./getLoginErrorText";
 import { type LoginErrorCode, login } from "./tasks/login";
 
+type RouteState = { from?: string };
+
 export function usePresenter() {
   // Ввод, ожидание и ошибка нужны только этой форме — локальное состояние (7.5).
   const [email, setEmail] = useState("");
@@ -10,7 +12,8 @@ export function usePresenter() {
   const [error, setError] = useState<LoginErrorCode | null>(null);
   const navigate = useNavigate();
   // Откуда пришли на вход: туда и вернёмся (например, в избранное).
-  const from = (useLocation().state as { from?: string } | null)?.from ?? "/";
+  const state = useLocation().state as RouteState;
+  const from = state?.from ?? "/";
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
