@@ -1,8 +1,8 @@
 import { useEffect } from "react";
-import { favoritesPageStore } from "../../../../stores/FavoritesPageStore";
-import { favoritesStore } from "../../../../stores/FavoritesStore";
-import { userStore } from "../../../../stores/UserStore";
-import { loadFavoritesPage } from "../../../../tasks/loadFavoritesPage";
+import { favoritesPageStore } from "@/stores/FavoritesPageStore";
+import { favoritesStore } from "@/stores/FavoritesStore";
+import { userStore } from "@/stores/UserStore";
+import { loadFavoritesPage } from "@/tasks/loadFavoritesPage";
 import { openFavorites } from "./tasks/openFavorites";
 
 export function usePresenter() {

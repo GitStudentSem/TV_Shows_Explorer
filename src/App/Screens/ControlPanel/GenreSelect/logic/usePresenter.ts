@@ -1,5 +1,5 @@
 import type { ChangeEvent } from "react";
-import { searchStore } from "../../../../../stores/SearchStore";
+import { searchStore } from "@/stores/SearchStore";
 import { selectGenre } from "./tasks/selectGenre";
 
 /** Значение пункта «Все жанры»: у `<select>` значение — всегда строка. */

@@ -1,4 +1,4 @@
-import { favoritesPageStore } from "../../../../../stores/FavoritesPageStore";
+import { favoritesPageStore } from "@/stores/FavoritesPageStore";
 import { goToNextFavoritesPage } from "./tasks/goToNextFavoritesPage";
 import { goToPrevFavoritesPage } from "./tasks/goToPrevFavoritesPage";
 

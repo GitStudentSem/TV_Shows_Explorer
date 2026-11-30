@@ -1,5 +1,5 @@
-import { type ApiErrorCode, toApiErrorCode } from "../../../../api/client";
-import { fetchHealth } from "../../../../api/health";
+import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import { fetchHealth } from "@/api/health";
 
 export interface WakeUpServerResult {
   error: ApiErrorCode | null;

@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { TvButton } from "../../components/TvButton/TvButton";
+import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./UserBadge.module.css";
 

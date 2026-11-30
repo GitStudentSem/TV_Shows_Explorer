@@ -1,14 +1,8 @@
-import {
-  type ApiErrorCode,
-  toApiErrorCode,
-} from "../../../../../../../../api/client";
-import {
-  deleteFavorite,
-  putFavorite,
-} from "../../../../../../../../api/favorites";
-import type { Show } from "../../../../../../../../api/shows";
-import { favoritesStore } from "../../../../../../../../stores/FavoritesStore";
-import { endSession } from "../../../../../../../../tasks/endSession";
+import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import { deleteFavorite, putFavorite } from "@/api/favorites";
+import type { Show } from "@/api/shows";
+import { favoritesStore } from "@/stores/FavoritesStore";
+import { endSession } from "@/tasks/endSession";
 
 export type ToggleFavoriteResult =
   | { error: null; isFavorite: boolean }

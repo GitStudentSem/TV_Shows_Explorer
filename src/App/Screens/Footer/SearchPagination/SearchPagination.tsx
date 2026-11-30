@@ -1,5 +1,5 @@
 import { observer } from "mobx-react-lite";
-import { PageSwitch } from "../../components/PageSwitch/PageSwitch";
+import { PageSwitch } from "@/App/Screens/components/PageSwitch/PageSwitch";
 import { usePresenter } from "./logic/usePresenter";
 
 interface SearchPaginationProps {

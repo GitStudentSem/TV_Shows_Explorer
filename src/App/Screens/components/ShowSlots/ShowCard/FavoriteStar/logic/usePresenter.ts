@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import type { Show } from "../../../../../../../api/shows";
-import { favoritesStore } from "../../../../../../../stores/FavoritesStore";
-import { toastStore } from "../../../../../../../stores/ToastStore";
-import { userStore } from "../../../../../../../stores/UserStore";
+import type { Show } from "@/api/shows";
+import { favoritesStore } from "@/stores/FavoritesStore";
+import { toastStore } from "@/stores/ToastStore";
+import { userStore } from "@/stores/UserStore";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 
 export function usePresenter(show: Show) {

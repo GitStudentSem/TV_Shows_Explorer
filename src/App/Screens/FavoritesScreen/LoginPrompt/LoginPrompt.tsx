@@ -1,5 +1,5 @@
-import { OffAir } from "../../components/OffAir/OffAir";
-import { TvButton } from "../../components/TvButton/TvButton";
+import { OffAir } from "@/App/Screens/components/OffAir/OffAir";
+import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import { usePresenter } from "./logic/usePresenter";
 
 export function LoginPrompt() {

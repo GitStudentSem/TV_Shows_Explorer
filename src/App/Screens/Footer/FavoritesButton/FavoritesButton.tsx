@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
-import { Glyph } from "../../components/Glyph/Glyph";
-import { TvButton } from "../../components/TvButton/TvButton";
+import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
+import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import styles from "./FavoritesButton.module.css";
 import { usePresenter } from "./logic/usePresenter";
 import type { FavoritesButtonProps } from "./types/FavoriteButtnProps";

@@ -1,8 +1,5 @@
-import { searchStore } from "../../../../../../stores/SearchStore";
-import {
-  type LoadShowsResult,
-  loadShows,
-} from "../../../../../../tasks/loadShows";
+import { searchStore } from "@/stores/SearchStore";
+import { type LoadShowsResult, loadShows } from "@/tasks/loadShows";
 
 /** Перейти на страницу выдачи. Номер за пределами выдачи прижимаем к краю. */
 export async function goToPage(page: number): Promise<LoadShowsResult> {

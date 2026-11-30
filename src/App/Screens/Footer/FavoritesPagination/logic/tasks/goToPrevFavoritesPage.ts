@@ -1,5 +1,5 @@
-import { favoritesPageStore } from "../../../../../../stores/FavoritesPageStore";
-import type { LoadFavoritesPageResult } from "../../../../../../tasks/loadFavoritesPage";
+import { favoritesPageStore } from "@/stores/FavoritesPageStore";
+import type { LoadFavoritesPageResult } from "@/tasks/loadFavoritesPage";
 import { goToFavoritesPage } from "./goToFavoritesPage";
 
 export function goToPrevFavoritesPage(): Promise<LoadFavoritesPageResult> {

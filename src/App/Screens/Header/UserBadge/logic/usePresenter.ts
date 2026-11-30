@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { userStore } from "../../../../../stores/UserStore";
+import { userStore } from "@/stores/UserStore";
 import { logout } from "./tasks/logout";
 
 export function usePresenter() {

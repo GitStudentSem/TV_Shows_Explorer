@@ -1,7 +1,7 @@
-import { postLogin } from "../../../../../api/auth";
-import { type ApiErrorCode, toApiErrorCode } from "../../../../../api/client";
-import { userStore } from "../../../../../stores/UserStore";
-import { loadFavoriteIds } from "../../../../../tasks/loadFavoriteIds";
+import { postLogin } from "@/api/auth";
+import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import { userStore } from "@/stores/UserStore";
+import { loadFavoriteIds } from "@/tasks/loadFavoriteIds";
 
 /** invalid-email — сценарный код: в языке входа «плохой запрос» означает «плохой email». */
 export type LoginErrorCode = ApiErrorCode | "invalid-email";

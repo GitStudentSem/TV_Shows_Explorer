@@ -1,4 +1,4 @@
-import { OffAir } from "../../components/OffAir/OffAir";
+import { OffAir } from "@/App/Screens/components/OffAir/OffAir";
 
 /** Запроса ещё нет: канал не настроен, на экране профилактика. */
 export function IdleMessage() {

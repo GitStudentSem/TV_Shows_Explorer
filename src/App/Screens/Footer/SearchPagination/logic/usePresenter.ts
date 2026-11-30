@@ -1,4 +1,4 @@
-import { searchStore } from "../../../../../stores/SearchStore";
+import { searchStore } from "@/stores/SearchStore";
 import { goToNextPage } from "./tasks/goToNextPage";
 import { goToPrevPage } from "./tasks/goToPrevPage";
 

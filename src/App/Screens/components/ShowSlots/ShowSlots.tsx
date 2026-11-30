@@ -1,4 +1,4 @@
-import type { Show } from "../../../../api/shows";
+import type { Show } from "@/api/shows";
 import { usePresenter } from "./logic/usePresenter";
 import { Noise } from "./Noise/Noise";
 import { ShowCard } from "./ShowCard/ShowCard";
