@@ -7,10 +7,12 @@ import styles from "./ShowCard.module.css";
 
 export interface ShowCardProps {
   show: Show;
+  variant: "classic" | "tv-guide";
 }
 
-export function ShowCard({ show }: ShowCardProps) {
+export function ShowCard({ show, variant }: ShowCardProps) {
   const {
+    cardClassName,
     name,
     url,
     hasRating,
@@ -21,11 +23,11 @@ export function ShowCard({ show }: ShowCardProps) {
     hasGenres,
     summary,
     hasSummary,
-  } = usePresenter({ show });
+  } = usePresenter({ show, variant });
 
   return (
     <li>
-      <article className={styles.card}>
+      <article className={cardClassName}>
         <Poster show={show} />
 
         <div className={styles.body}>
