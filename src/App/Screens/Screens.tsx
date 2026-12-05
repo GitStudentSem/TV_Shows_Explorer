@@ -8,10 +8,11 @@ import { LoginScreen } from "./LoginScreen/LoginScreen";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./Screens.module.css";
 import { SearchScreen } from "./SearchScreen/SearchScreen";
+import { SettingsScreen } from "./SettingsScreen/SettingsScreen";
 import { TvScreen } from "./TvScreen/TvScreen";
 
 /**
- * Корпус телевизора и переключение каналов: поиск или избранное. Корпус и
+ * Корпус телевизора и переключение каналов. Корпус и
  * кинескоп одни на все каналы, меняется только то, что внутри них: так
  * бегущая строка на экране переживает переключение канала.
  */
@@ -23,7 +24,9 @@ export const Screens = observer(function Screens() {
     isFavoritesLoading,
     isFavoritesVisible,
     isLoginOpen,
+    isSettingsOpen,
     toggleFavorites,
+    toggleSettings,
   } = usePresenter();
 
   return (
@@ -33,17 +36,21 @@ export const Screens = observer(function Screens() {
         isFavoritesOpen={isFavoritesOpen}
         isLoginOpen={isLoginOpen}
         isSearchOpen={isSearchOpen}
+        isSettingsOpen={isSettingsOpen}
       />
       <TvScreen>
         {isSearchOpen && <SearchScreen isWarmingUp={isWarmingUp} />}
         {isFavoritesLoading && <Loading />}
         {isFavoritesVisible && <FavoritesScreen />}
         {isLoginOpen && <LoginScreen />}
+        {isSettingsOpen && <SettingsScreen />}
       </TvScreen>
       <Footer
         isSearchOpen={isSearchOpen}
         isFavoritesOpen={isFavoritesOpen}
+        isSettingsOpen={isSettingsOpen}
         onToggleFavorites={toggleFavorites}
+        onToggleSettings={toggleSettings}
       />
     </main>
   );

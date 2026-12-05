@@ -1,10 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { PageSwitch } from "@/App/Screens/components/PageSwitch/PageSwitch";
 import { usePresenter } from "./logic/usePresenter";
-
-interface SearchPaginationProps {
-  isSearchOpen: boolean;
-}
+import type { SearchPaginationProps } from "./types/SearchPaginationProps";
 
 export const SearchPagination = observer(function SearchPagination({
   isSearchOpen,

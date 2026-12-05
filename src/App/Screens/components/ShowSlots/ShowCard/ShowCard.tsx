@@ -1,16 +1,13 @@
 import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
-import type { Show } from "@/api/shows";
 import { FavoriteStar } from "./FavoriteStar/FavoriteStar";
 import { usePresenter } from "./logic/usePresenter";
 import { Poster } from "./Poster/Poster";
 import styles from "./ShowCard.module.css";
+import type { ShowCardProps } from "./types/ShowCardProps";
 
-export interface ShowCardProps {
-  show: Show;
-}
-
-export function ShowCard({ show }: ShowCardProps) {
+export function ShowCard({ show, variant }: ShowCardProps) {
   const {
+    cardClassName,
     name,
     url,
     hasRating,
@@ -21,11 +18,11 @@ export function ShowCard({ show }: ShowCardProps) {
     hasGenres,
     summary,
     hasSummary,
-  } = usePresenter({ show });
+  } = usePresenter({ show, variant });
 
   return (
     <li>
-      <article className={styles.card}>
+      <article className={cardClassName}>
         <Poster show={show} />
 
         <div className={styles.body}>

@@ -1,13 +1,10 @@
+import { Glyph } from "../components/Glyph/Glyph";
+import { TvButton } from "../components/TvButton/TvButton";
 import { FavoritesButton } from "./FavoritesButton/FavoritesButton";
 import { FavoritesPagination } from "./FavoritesPagination/FavoritesPagination";
 import styles from "./Footer.module.css";
 import { SearchPagination } from "./SearchPagination/SearchPagination";
-
-export interface FooterProps {
-  isFavoritesOpen: boolean;
-  isSearchOpen: boolean;
-  onToggleFavorites: () => void;
-}
+import type { FooterProps } from "./types/FooterProps";
 
 /**
  * Низ корпуса: ручки управления. Они на месте на любом канале и в любом
@@ -17,15 +14,29 @@ export function Footer({
   isFavoritesOpen,
   onToggleFavorites,
   isSearchOpen,
+  isSettingsOpen,
+  onToggleSettings,
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
-      {isFavoritesOpen ? (
-        <FavoritesPagination />
-      ) : (
-        <SearchPagination isSearchOpen={isSearchOpen} />
-      )}
-      <FavoritesButton isOpen={isFavoritesOpen} onToggle={onToggleFavorites} />
+      <div className={styles.pagination}>
+        {isFavoritesOpen ? (
+          <FavoritesPagination />
+        ) : (
+          <SearchPagination isSearchOpen={isSearchOpen} />
+        )}
+      </div>
+      <div className={styles.settings}>
+        <TvButton aria-pressed={isSettingsOpen} onClick={onToggleSettings}>
+          <Glyph>⚙</Glyph> Настройки
+        </TvButton>
+      </div>
+      <div className={styles.favorites}>
+        <FavoritesButton
+          isOpen={isFavoritesOpen}
+          onToggle={onToggleFavorites}
+        />
+      </div>
     </footer>
   );
 }

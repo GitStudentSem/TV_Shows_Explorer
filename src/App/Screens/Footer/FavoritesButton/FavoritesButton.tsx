@@ -3,7 +3,7 @@ import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
 import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import styles from "./FavoritesButton.module.css";
 import { usePresenter } from "./logic/usePresenter";
-import type { FavoritesButtonProps } from "./types/FavoriteButtnProps";
+import type { FavoritesButtonProps } from "./types/FavoritesButtonProps";
 
 export const FavoritesButton = observer(function FavoritesButton(
   props: FavoritesButtonProps,

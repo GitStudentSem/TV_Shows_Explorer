@@ -1,13 +1,8 @@
 import type { Show } from "@/api/shows";
+import { getTextFromHtml } from "@/lib/html-text";
 
-/** API отдаёт описание как HTML. DOMParser не выполняет скрипты, а в разметку идёт только текст. */
 export function getPlainText(html: string | null): string {
-  if (!html) return "";
-  return (
-    new DOMParser()
-      .parseFromString(html, "text/html")
-      .body.textContent?.trim() ?? ""
-  );
+  return html === null ? "" : getTextFromHtml(html);
 }
 
 /** Даты приходят в формате "YYYY-MM-DD". */

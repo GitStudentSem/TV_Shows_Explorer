@@ -1,13 +1,6 @@
-import type { ReactNode } from "react";
 import { ColorBars } from "../ColorBars/ColorBars";
 import styles from "./OffAir.module.css";
-
-export interface OffAirProps {
-  title: string;
-  /** `alert` — для сбоя, о котором надо сообщить сразу, `status` — для остального. */
-  role: "alert" | "status";
-  children: ReactNode;
-}
+import type { OffAirProps } from "./types/OffAirProps";
 
 /**
  * Профилактика: на канале нечего показать. Ошибка, пустая выдача или пустое

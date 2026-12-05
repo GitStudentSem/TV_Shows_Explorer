@@ -1,12 +1,7 @@
-import type { ApiErrorCode } from "@/api/client";
 import { OffAir } from "../OffAir/OffAir";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./NoSignal.module.css";
-
-export interface NoSignalProps {
-  error: ApiErrorCode | null;
-  onRetry: () => void;
-}
+import type { NoSignalProps } from "./types/NoSignalProps";
 
 /**
  * Канал не работает. Любая ошибка загрузки на экране выглядит одинаково —

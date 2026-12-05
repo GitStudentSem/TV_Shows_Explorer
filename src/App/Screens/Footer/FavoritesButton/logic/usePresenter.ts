@@ -1,6 +1,6 @@
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { userStore } from "@/stores/UserStore";
-import type { FavoritesButtonProps } from "../types/FavoriteButtnProps";
+import type { FavoritesButtonProps } from "../types/FavoritesButtonProps";
 
 export function usePresenter({ isOpen, onToggle }: FavoritesButtonProps) {
   const { count, status } = favoritesStore;

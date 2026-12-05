@@ -1,0 +1,78 @@
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px;
+  border: 1px solid var(--panel-line);
+  border-radius: 8px;
+  background: var(--screen);
+}
+
+.details {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.flagId {
+  font: 0.85em var(--font-body);
+  color: var(--muted);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: var(--cream);
+  background: transparent;
+}
+
+.toggle:hover:not([aria-disabled="true"]) {
+  background: var(--panel);
+}
+
+.toggle[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.track {
+  display: grid;
+  place-items: center start;
+  width: 42px;
+  height: 24px;
+  padding: 3px;
+  border-radius: 16px;
+  background: var(--panel-line);
+}
+
+.track::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--cream);
+}
+
+.toggle[aria-checked="true"] .track {
+  justify-items: end;
+  background: var(--teal);
+}
+
+.toggle[aria-checked="true"] .track::after {
+  background: var(--ink);
+}
+
+.error {
+  flex-basis: 100%;
+  font-size: 0.875rem;
+  color: var(--yellow);
+}
