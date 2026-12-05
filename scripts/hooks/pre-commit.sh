@@ -2,7 +2,7 @@
 # Запускается перед каждым git commit (через simple-git-hooks).
 
 if [ "$(git branch --show-current)" = "main" ]; then
-  echo "✖ Коммит в main запрещён. Создай ветку под задачу: /start-task или git switch -c <тип>/<имя>"
+  echo "✖ Коммит в main запрещён. Открой ветку ДЗ или задачи через /start-task."
   exit 1
 fi
 
