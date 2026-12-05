@@ -7,20 +7,25 @@ export interface LoadFeatureFlagsResult {
 }
 
 export async function loadFeatureFlags(): Promise<LoadFeatureFlagsResult> {
+  const previousFlags = featureFlagsStore.flags;
   try {
     const flags = await fetchFeatureFlags();
-    const currentFlags = featureFlagsStore.flags;
-    const entries = Object.entries(flags);
+    // A confirmed edit may have updated the store while this poll was in flight.
+    if (featureFlagsStore.flags !== previousFlags) return { error: null };
 
+    const entries = Object.entries(flags);
     if (
-      entries.length !== Object.keys(currentFlags).length ||
-      entries.some(([name, value]) => currentFlags[name] !== value)
+      previousFlags === null ||
+      entries.length !== Object.keys(previousFlags).length ||
+      entries.some(([name, value]) => previousFlags[name] !== value)
     ) {
       featureFlagsStore.setFlags(flags);
     }
     return { error: null };
   } catch (error) {
     if (isAbortError(error)) return { error: null };
+    if (featureFlagsStore.flags === null)
+      featureFlagsStore.markInitialLoadFailed();
     return { error: toApiErrorCode(error) };
   }
 }

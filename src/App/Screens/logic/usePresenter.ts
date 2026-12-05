@@ -8,7 +8,7 @@ export function usePresenter() {
   useFeatureFlagsSync();
   useSessionRestore();
   const isWarmingUp = useWarmUp();
-  const { channel, toggleFavorites } = useChannel();
+  const { channel, toggleFavorites, toggleSettings } = useChannel();
   const isFavoritesOpen = channel === "favorites";
   const isCheckingSession = userStore.status === "checking";
 
@@ -19,6 +19,8 @@ export function usePresenter() {
     isFavoritesLoading: isFavoritesOpen && isCheckingSession,
     isFavoritesVisible: isFavoritesOpen && !isCheckingSession,
     isLoginOpen: channel === "login",
+    isSettingsOpen: channel === "settings",
     toggleFavorites,
+    toggleSettings,
   };
 }

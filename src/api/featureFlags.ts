@@ -34,3 +34,22 @@ export function abortFetchFeatureFlags() {
   flagsController?.abort();
   flagsController = null;
 }
+
+interface FeatureFlagUpdate {
+  name: string;
+  value: boolean;
+}
+
+export function putFeatureFlag(
+  name: string,
+  value: boolean,
+): Promise<FeatureFlagUpdate> {
+  return request<FeatureFlagUpdate>(
+    `/api/feature-flags/${encodeURIComponent(name)}`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ value }),
+    },
+  );
+}

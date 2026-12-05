@@ -7,6 +7,7 @@ export interface ControlPanelProps {
   isSearchOpen: boolean;
   isFavoritesOpen: boolean;
   isLoginOpen: boolean;
+  isSettingsOpen: boolean;
 }
 
 /**
@@ -17,6 +18,7 @@ export function ControlPanel({
   isSearchOpen,
   isFavoritesOpen,
   isLoginOpen,
+  isSettingsOpen,
 }: ControlPanelProps) {
   return (
     <div className={styles.panel}>
@@ -34,6 +36,11 @@ export function ControlPanel({
       {isLoginOpen && (
         <h2 id="login-title" className={styles.title}>
           <Glyph>⏻</Glyph> Вход
+        </h2>
+      )}
+      {isSettingsOpen && (
+        <h2 id="settings-title" className={styles.title}>
+          <Glyph>⚙</Glyph> Настройки
         </h2>
       )}
     </div>

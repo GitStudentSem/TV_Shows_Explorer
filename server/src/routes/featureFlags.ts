@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { getFeatureFlags } from "../tasks/getFeatureFlags.ts";
 import { setFeatureFlag } from "../tasks/setFeatureFlag.ts";
+import { requireUser } from "./requireUser.ts";
 
 export const featureFlagsRouter = Router();
 
@@ -13,20 +14,14 @@ featureFlagsRouter.get("/", (_req, res) => {
   res.json({ flags: getFeatureFlags() });
 });
 
-featureFlagsRouter.head("/:name/set", (_req, res) => {
-  res.set("Allow", "GET").status(405).end();
-});
-
-featureFlagsRouter.get("/:name/set", (req, res) => {
-  const query = new URLSearchParams(req.url.slice(req.path.length));
-  const values = query.getAll("value");
-  const [value] = values;
-  if (values.length !== 1 || (value !== "true" && value !== "false")) {
+featureFlagsRouter.put<"/:name">("/:name", requireUser, (req, res) => {
+  const value: unknown = req.body?.value;
+  if (typeof value !== "boolean") {
     res.status(400).json({ error: "invalid-value" });
     return;
   }
 
-  const result = setFeatureFlag(req.params.name, value === "true");
+  const result = setFeatureFlag(req.params.name, value);
   if (result.error) {
     res.status(404).json({ error: result.error });
     return;

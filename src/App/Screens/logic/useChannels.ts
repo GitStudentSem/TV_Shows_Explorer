@@ -1,11 +1,12 @@
 import { useLocation, useNavigate } from "react-router";
 
-export type Channel = "search" | "favorites" | "login";
+export type Channel = "search" | "favorites" | "login" | "settings";
 
 const CHANNEL_BY_PATH: Record<string, Channel> = {
   "/": "search",
   "/favorites": "favorites",
   "/login": "login",
+  "/settings": "settings",
 };
 
 /** Какой канал на экране, решает адрес. Неизвестный адрес — поиск. */
@@ -16,7 +17,10 @@ export function useChannel() {
 
   return {
     channel,
-    // С поиска — в избранное, с любого другого канала — обратно к поиску.
-    toggleFavorites: () => navigate(channel === "search" ? "/favorites" : "/"),
+    toggleFavorites: () =>
+      navigate(
+        channel === "search" || channel === "settings" ? "/favorites" : "/",
+      ),
+    toggleSettings: () => navigate(channel === "settings" ? "/" : "/settings"),
   };
 }

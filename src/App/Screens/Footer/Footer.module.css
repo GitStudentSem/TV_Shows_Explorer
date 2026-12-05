@@ -1,14 +1,29 @@
 .footer {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   margin-top: 16px;
 }
 
-@media (max-width: 560px) {
+.pagination {
+  justify-self: start;
+}
+
+.favorites {
+  justify-self: end;
+}
+
+@media (max-width: 720px) {
   .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .settings {
+    display: flex;
+    flex: 0 0 100%;
     justify-content: center;
   }
 }
