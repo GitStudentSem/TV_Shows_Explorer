@@ -4,14 +4,7 @@ import { FavoritesButton } from "./FavoritesButton/FavoritesButton";
 import { FavoritesPagination } from "./FavoritesPagination/FavoritesPagination";
 import styles from "./Footer.module.css";
 import { SearchPagination } from "./SearchPagination/SearchPagination";
-
-export interface FooterProps {
-  isFavoritesOpen: boolean;
-  isSearchOpen: boolean;
-  isSettingsOpen: boolean;
-  onToggleFavorites: () => void;
-  onToggleSettings: () => void;
-}
+import type { FooterProps } from "./types/FooterProps";
 
 /**
  * Низ корпуса: ручки управления. Они на месте на любом канале и в любом

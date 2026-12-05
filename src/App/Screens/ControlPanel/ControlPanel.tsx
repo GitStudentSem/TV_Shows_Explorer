@@ -2,13 +2,7 @@ import { Glyph } from "../components/Glyph/Glyph";
 import styles from "./ControlPanel.module.css";
 import { GenreSelect } from "./GenreSelect/GenreSelect";
 import { SearchBar } from "./SearchBar/SearchBar";
-
-export interface ControlPanelProps {
-  isSearchOpen: boolean;
-  isFavoritesOpen: boolean;
-  isLoginOpen: boolean;
-  isSettingsOpen: boolean;
-}
+import type { ControlPanelProps } from "./types/ControlPanelProps";
 
 /**
  * Панель управления на корпусе над кинескопом: поиск и жанр или табличка

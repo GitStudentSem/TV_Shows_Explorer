@@ -1,11 +1,7 @@
 import { ColorBars } from "@/App/Screens/components/ColorBars/ColorBars";
-import type { Show } from "@/api/shows";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./Poster.module.css";
-
-export interface PosterProps {
-  show: Show;
-}
+import type { PosterProps } from "./types/PosterProps";
 
 export function Poster({ show }: PosterProps) {
   const { hasPoster, posterUrl, posterAlt, imageClassName, handleError } =

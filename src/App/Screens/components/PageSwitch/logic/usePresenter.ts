@@ -1,4 +1,4 @@
-import type { PageSwitchProps } from "../PageSwitch";
+import type { PageSwitchProps } from "../types/PageSwitchProps";
 
 /** Так выглядит погасшее табло, когда листать нечего. */
 const BLANK = "--";

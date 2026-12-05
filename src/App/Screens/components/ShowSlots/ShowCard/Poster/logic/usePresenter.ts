@@ -1,6 +1,6 @@
 import { useState } from "react";
-import type { PosterProps } from "../Poster";
 import styles from "../Poster.module.css";
+import type { PosterProps } from "../types/PosterProps";
 
 export function usePresenter({ show }: PosterProps) {
   const [hasLoadError, setHasLoadError] = useState(false);

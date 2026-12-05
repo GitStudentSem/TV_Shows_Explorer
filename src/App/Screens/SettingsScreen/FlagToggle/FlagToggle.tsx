@@ -1,10 +1,6 @@
 import styles from "./FlagToggle.module.css";
 import { usePresenter } from "./logic/usePresenter";
-
-export interface FlagToggleProps {
-  name: string;
-  isEnabled: boolean;
-}
+import type { FlagToggleProps } from "./types/FlagToggleProps";
 
 export function FlagToggle(props: FlagToggleProps) {
   const { title, flagId, isEnabled, isPending, status, error, handleToggle } =

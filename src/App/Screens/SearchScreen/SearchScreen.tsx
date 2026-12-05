@@ -6,12 +6,8 @@ import { EmptyMessage } from "./EmptyMessage/EmptyMessage";
 import { IdleMessage } from "./IdleMessage/IdleMessage";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SearchScreen.module.css";
+import type { SearchScreenProps } from "./types/SearchScreenProps";
 import { WarmUpScreen } from "./WarmUpScreen/WarmUpScreen";
-
-export interface SearchScreenProps {
-  /** Телевизор ещё включается: вместо выдачи показываем кинескоп. */
-  isWarmingUp: boolean;
-}
 
 /** Канал поиска на экране: выдача, загрузка, ошибка, «ничего не найдено» или ожидание запроса. */
 export const SearchScreen = observer(function SearchScreen(

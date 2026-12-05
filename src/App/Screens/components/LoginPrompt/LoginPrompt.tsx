@@ -1,11 +1,7 @@
 import { OffAir } from "@/App/Screens/components/OffAir/OffAir";
 import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import { usePresenter } from "./logic/usePresenter";
-
-interface LoginPromptProps {
-  title: string;
-  from: string;
-}
+import type { LoginPromptProps } from "./types/LoginPromptProps";
 
 export function LoginPrompt({ title, from }: LoginPromptProps) {
   const { handleLogin } = usePresenter(from);

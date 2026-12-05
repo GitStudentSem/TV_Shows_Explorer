@@ -1,6 +1,6 @@
-import type { ShowCardProps } from "../ShowCard";
 import styles from "../ShowCard.module.css";
 import guideStyles from "../TvGuide.module.css";
+import type { ShowCardProps } from "../types/ShowCardProps";
 import { getMeta, getPlainText } from "./formatShow";
 
 export function usePresenter({ show, variant }: ShowCardProps) {

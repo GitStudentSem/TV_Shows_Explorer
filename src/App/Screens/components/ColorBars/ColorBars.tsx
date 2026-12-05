@@ -1,7 +1,5 @@
-import type { ComponentProps } from "react";
 import { usePresenter } from "./logic/usePresenter";
-
-export interface ColorBarsProps extends ComponentProps<"div"> {}
+import type { ColorBarsProps } from "./types/ColorBarsProps";
 
 /** Настроечная таблица: заглушка для отсутствующего постера, экрана профилактики. */
 export function ColorBars({ className, ...props }: ColorBarsProps) {

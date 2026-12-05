@@ -1,6 +1,6 @@
 import { searchStore } from "@/stores/SearchStore";
 import { loadShows } from "@/tasks/loadShows";
-import type { SearchScreenProps } from "../SearchScreen";
+import type { SearchScreenProps } from "../types/SearchScreenProps";
 
 export function usePresenter({ isWarmingUp }: SearchScreenProps) {
   const { isSearching, status, result, searchedTerm, error } = searchStore;

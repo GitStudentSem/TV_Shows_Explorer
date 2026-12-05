@@ -1,9 +1,5 @@
-import type { ReactNode } from "react";
 import styles from "./Glyph.module.css";
-
-export interface GlyphProps {
-  children: ReactNode;
-}
+import type { GlyphProps } from "./types/GlyphProps";
 
 /** Значок-символ (✦, ✧, ←) рядом с текстом: крупнее текста и по центру строки. */
 export function Glyph({ children }: GlyphProps) {

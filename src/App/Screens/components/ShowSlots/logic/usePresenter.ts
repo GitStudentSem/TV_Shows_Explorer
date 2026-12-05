@@ -1,6 +1,6 @@
 import { featureFlagsStore } from "@/stores/FeatureFlagsStore";
-import type { ShowCardProps } from "../ShowCard/ShowCard";
-import type { ShowSlotsProps } from "../ShowSlots";
+import type { ShowCardProps } from "../ShowCard/types/ShowCardProps";
+import type { ShowSlotsProps } from "../types/ShowSlotsProps";
 
 /** Столько сериалов на экране. Совпадает с PAGE_SIZE на сервере. */
 const SLOT_COUNT = 3;

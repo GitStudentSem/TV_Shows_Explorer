@@ -1,12 +1,8 @@
 import { observer } from "mobx-react-lite";
 import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
-import type { Show } from "@/api/shows";
 import styles from "./FavoriteStar.module.css";
 import { usePresenter } from "./logic/usePresenter";
-
-export interface FavoriteStarProps {
-  show: Show;
-}
+import type { FavoriteStarProps } from "./types/FavoriteStarProps";
 
 export const FavoriteStar = observer(function FavoriteStar({
   show,

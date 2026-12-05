@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { FlagToggleProps } from "../FlagToggle";
+import type { FlagToggleProps } from "../types/FlagToggleProps";
 import { updateFeatureFlag } from "./tasks/updateFeatureFlag";
 
 export function usePresenter({ name, isEnabled }: FlagToggleProps) {

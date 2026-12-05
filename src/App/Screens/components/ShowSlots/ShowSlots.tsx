@@ -1,13 +1,9 @@
 import { observer } from "mobx-react-lite";
-import type { Show } from "@/api/shows";
 import { usePresenter } from "./logic/usePresenter";
 import { Noise } from "./Noise/Noise";
 import { ShowCard } from "./ShowCard/ShowCard";
 import styles from "./ShowSlots.module.css";
-
-export interface ShowSlotsProps {
-  shows: Show[];
-}
+import type { ShowSlotsProps } from "./types/ShowSlotsProps";
 
 /**
  * Экран всегда поделён на одинаковые слоты под сериалы. Слот без сериала

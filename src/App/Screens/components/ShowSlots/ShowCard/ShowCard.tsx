@@ -1,14 +1,9 @@
 import { Glyph } from "@/App/Screens/components/Glyph/Glyph";
-import type { Show } from "@/api/shows";
 import { FavoriteStar } from "./FavoriteStar/FavoriteStar";
 import { usePresenter } from "./logic/usePresenter";
 import { Poster } from "./Poster/Poster";
 import styles from "./ShowCard.module.css";
-
-export interface ShowCardProps {
-  show: Show;
-  variant: "classic" | "tv-guide";
-}
+import type { ShowCardProps } from "./types/ShowCardProps";
 
 export function ShowCard({ show, variant }: ShowCardProps) {
   const {
