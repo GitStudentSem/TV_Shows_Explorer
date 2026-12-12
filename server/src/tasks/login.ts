@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { saveSession } from "../storage/session.ts";
 import type { AuthErrorCode } from "./authErrorCode.ts";
+import { recordAnalyticsEvent } from "./recordAnalyticsEvent.ts";
 
 export type LoginResult =
   | { error: null; token: string; email: string }
@@ -22,5 +23,10 @@ export function login(rawEmail: string): LoginResult {
 
   const token = randomUUID();
   saveSession(token, email);
+  recordAnalyticsEvent({
+    source: "server",
+    authorEmail: email,
+    event: { type: "login_succeeded", payload: {} },
+  });
   return { error: null, token, email };
 }

@@ -4,6 +4,7 @@ import type { Show } from "@/lib/api";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { toastStore } from "@/stores/ToastStore";
 import { userStore } from "@/stores/UserStore";
+import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 
 export function usePresenter(show: Show) {
@@ -15,11 +16,19 @@ export function usePresenter(show: Show) {
   const isAuthorized = userStore.isAuthorized;
 
   const handleClick = async () => {
-    // Гостя ведём на вход. Это навигация, поэтому она в Presenter, а не в задаче (1.6).
-    if (!isAuthorized) return navigate("/login");
     // Пока сервер не ответил, повторные клики игнорируем: иначе откат одного
     // запроса перепутается с результатом другого.
     if (isPending) return;
+    void recordAnalyticsEvent({
+      type: "favorite_clicked",
+      payload: {
+        showId: show.id,
+        action: isFavorite ? "remove" : "add",
+        requiresLogin: !isAuthorized,
+      },
+    });
+    // Гостя ведём на вход. Это навигация, поэтому она в Presenter, а не в задаче (1.6).
+    if (!isAuthorized) return navigate("/login");
     setIsPending(true);
     const result = await toggleFavorite(show);
     setIsPending(false);

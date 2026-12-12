@@ -3,6 +3,7 @@ import { favoritesPageStore } from "@/stores/FavoritesPageStore";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { userStore } from "@/stores/UserStore";
 import { loadFavoritesPage } from "@/tasks/loadFavoritesPage";
+import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import { openFavorites } from "./tasks/openFavorites";
 
 export function usePresenter() {
@@ -25,6 +26,12 @@ export function usePresenter() {
     // Счётчик — настоящий: снятые, но ещё видимые сериалы в него не входят.
     countText: `Сериалов: ${favoritesStore.count}`,
     shows: result.shows,
-    retry: () => loadFavoritesPage(),
+    retry: () => {
+      void recordAnalyticsEvent({
+        type: "load_retried",
+        payload: { channel: "favorites" },
+      });
+      return loadFavoritesPage();
+    },
   };
 }

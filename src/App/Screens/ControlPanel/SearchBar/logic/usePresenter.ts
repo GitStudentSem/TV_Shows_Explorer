@@ -8,9 +8,7 @@ export function usePresenter() {
   return {
     query: searchStore.query,
     handleChange: (event: ChangeEvent<HTMLInputElement>) => {
-      const { value } = event.target;
-      searchStore.setQuery(value);
-      schedule(value.trim());
+      schedule(event.target.value);
     },
     handleSubmit: (event: SubmitEvent<HTMLFormElement>) => {
       event.preventDefault();

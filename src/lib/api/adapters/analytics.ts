@@ -5,6 +5,12 @@ type Channel = ContentChannel | "login" | "settings" | "analytics";
 type SearchLengthRange = "1-3" | "4-8" | "9+";
 type EmptyPayload = Record<string, never>;
 
+export function getSearchLengthRange(length: number): SearchLengthRange {
+  if (length <= 3) return "1-3";
+  if (length <= 8) return "4-8";
+  return "9+";
+}
+
 export type AnalyticsEvent =
   | { type: "page_viewed"; payload: { channel: Channel } }
   | {

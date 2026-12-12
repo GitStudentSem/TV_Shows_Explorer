@@ -4,8 +4,8 @@ export function readFeatureFlags(): Record<string, boolean> {
   return Object.fromEntries(featureFlags);
 }
 
-export function hasFeatureFlag(name: string): boolean {
-  return featureFlags.has(name);
+export function readFeatureFlag(name: string): boolean | undefined {
+  return featureFlags.get(name);
 }
 
 export function writeFeatureFlag(name: string, value: boolean) {
