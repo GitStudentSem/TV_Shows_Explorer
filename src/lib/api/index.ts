@@ -1,3 +1,4 @@
+export { type AnalyticsEvent, postAnalyticsEvent } from "./adapters/analytics";
 export { fetchMe, hasToken, postLogin, postLogout } from "./adapters/auth";
 export {
   deleteFavorite,
