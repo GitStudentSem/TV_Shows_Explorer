@@ -7,6 +7,7 @@ export {
   type AnalyticsHistoryEvent,
   type AnalyticsSubject,
   abortFetchAnalyticsHistory,
+  abortFetchAnalyticsSubjects,
   fetchAnalyticsHistory,
   fetchAnalyticsSubjects,
 } from "./adapters/analyticsHistory";

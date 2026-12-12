@@ -1,91 +1,23 @@
-import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
-import styles from "./AnalyticsPanel.module.css";
+import { observer } from "mobx-react-lite";
+import { Loading } from "@/App/Screens/components/Loading/Loading";
+import { LoginPrompt } from "@/App/Screens/components/LoginPrompt/LoginPrompt";
+import { SETTINGS_PATHS } from "@/App/Screens/logic/useChannels";
+import { AnalyticsReport } from "./AnalyticsReport/AnalyticsReport";
 import { usePresenter } from "./logic/usePresenter";
 
-export function AnalyticsPanel() {
-  const {
-    hasAccess,
-    viewKey,
-    handleKeyChange,
-    handleSubmit,
-    isLoadingSubjects,
-    isSubmitDisabled,
-    submitLabel,
-    subjectsErrorText,
-    subjects,
-    historyStatusText,
-    historyErrorText,
-    retryHistory,
-    hasEvents,
-    events,
-  } = usePresenter();
+export const AnalyticsPanel = observer(function AnalyticsPanel() {
+  const { email, isCheckingSession, isGuest } = usePresenter();
 
-  return (
-    <section className={styles.panel} aria-label="Аналитика">
-      {hasAccess ? (
-        <div className={styles.content}>
-          <nav className={styles.subjects} aria-labelledby="analytics-subjects">
-            <h3 id="analytics-subjects">Участники</h3>
-            <ul className={styles.list}>
-              {subjects.map((subject) => (
-                <li key={subject.id}>
-                  <button
-                    className={styles.subject}
-                    type="button"
-                    aria-pressed={subject.isSelected}
-                    onClick={subject.handleClick}
-                  >
-                    {subject.label}
-                    <small>{subject.eventCountText}</small>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <section
-            className={styles.history}
-            aria-labelledby="analytics-history"
-            // biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users need to focus the scrollable history.
-            tabIndex={0}
-          >
-            <h3 id="analytics-history">История действий</h3>
-            <p role="status">{historyStatusText}</p>
-            {historyErrorText && (
-              <div className={styles.feedback}>
-                <p role="alert">{historyErrorText}</p>
-                <TvButton onClick={retryHistory}>Повторить</TvButton>
-              </div>
-            )}
-            {hasEvents && (
-              <ol className={styles.timeline}>
-                {events.map((event) => (
-                  <li key={event.id}>
-                    <time dateTime={event.occurredAt}>{event.time}</time>
-                    <p>{event.text}</p>
-                  </li>
-                ))}
-              </ol>
-            )}
-          </section>
-        </div>
-      ) : (
-        <form className={styles.form} onSubmit={handleSubmit}>
-          <label htmlFor="analytics-key">Ключ просмотра аналитики</label>
-          <input
-            id="analytics-key"
-            type="password"
-            autoComplete="off"
-            value={viewKey}
-            onChange={handleKeyChange}
-            readOnly={isLoadingSubjects}
-          />
-          <TvButton type="submit" disabled={isSubmitDisabled}>
-            {submitLabel}
-          </TvButton>
-          {isLoadingSubjects && <p role="status">Загружаем участников…</p>}
-          {subjectsErrorText && <p role="alert">{subjectsErrorText}</p>}
-        </form>
-      )}
-    </section>
-  );
-}
+  if (isCheckingSession) return <Loading />;
+  if (isGuest) {
+    return (
+      <LoginPrompt
+        title="Аналитика доступна после входа"
+        from={SETTINGS_PATHS.analytics}
+        loginPath={SETTINGS_PATHS.login}
+      />
+    );
+  }
+
+  return <AnalyticsReport key={email} />;
+});

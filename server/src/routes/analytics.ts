@@ -1,40 +1,28 @@
-import { createHash, timingSafeEqual } from "node:crypto";
-import { json, type RequestHandler, Router } from "express";
+import { json, Router } from "express";
 import { authenticate } from "../tasks/authenticate.ts";
 import { getAnalyticsHistory } from "../tasks/getAnalyticsHistory.ts";
 import { getAnalyticsSubjects } from "../tasks/getAnalyticsSubjects.ts";
 import { recordAnalyticsEvent } from "../tasks/recordAnalyticsEvent.ts";
-import { readToken } from "./requireUser.ts";
+import { readToken, requireUser } from "./requireUser.ts";
 
 export const analyticsRouter = Router();
 const parseJson = json({ strict: false });
 
-function hashKey(key: string) {
-  return createHash("sha256").update(key).digest();
-}
+analyticsRouter.use(
+  "/subjects",
+  (_req, res, next) => {
+    res.set("Cache-Control", "no-store");
+    next();
+  },
+  requireUser,
+);
 
-const requireAnalyticsKey: RequestHandler = (req, res, next) => {
-  res.set("Cache-Control", "no-store");
-  const configuredKey = process.env.ANALYTICS_VIEW_KEY;
-  const suppliedKey = req.get("X-Analytics-Key");
-  if (
-    !configuredKey ||
-    !suppliedKey ||
-    !timingSafeEqual(hashKey(configuredKey), hashKey(suppliedKey))
-  ) {
-    res.status(403).json({ error: "forbidden" });
-    return;
-  }
-  next();
-};
-
-analyticsRouter.get("/subjects", requireAnalyticsKey, (_req, res) => {
+analyticsRouter.get("/subjects", (_req, res) => {
   res.json({ subjects: getAnalyticsSubjects() });
 });
 
 analyticsRouter.get<"/subjects/:subjectId/events">(
   "/subjects/:subjectId/events",
-  requireAnalyticsKey,
   (req, res) => {
     const result = getAnalyticsHistory(req.params.subjectId);
     if (result.error) {

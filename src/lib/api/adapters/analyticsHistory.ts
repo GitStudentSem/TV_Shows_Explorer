@@ -25,21 +25,36 @@ export type AnalyticsHistoryEvent = (AnalyticsEvent | ServerAnalyticsEvent) & {
   occurredAt: string;
 };
 
-export async function fetchAnalyticsSubjects(
-  viewKey: string,
-): Promise<AnalyticsSubject[]> {
-  const { subjects } = await request<{ subjects: AnalyticsSubject[] }>(
-    SUBJECTS_PATH,
-    { headers: { "X-Analytics-Key": viewKey } },
-    "omit",
-  );
-  return subjects;
+let subjectsController: AbortController | null = null;
+
+export async function fetchAnalyticsSubjects(): Promise<AnalyticsSubject[]> {
+  abortFetchAnalyticsSubjects();
+  const controller = new AbortController();
+  subjectsController = controller;
+
+  try {
+    const { subjects } = await request<{ subjects: AnalyticsSubject[] }>(
+      SUBJECTS_PATH,
+      { signal: controller.signal },
+    );
+    controller.signal.throwIfAborted();
+    return subjects;
+  } catch (error) {
+    controller.signal.throwIfAborted();
+    throw error;
+  } finally {
+    if (subjectsController === controller) subjectsController = null;
+  }
+}
+
+export function abortFetchAnalyticsSubjects() {
+  subjectsController?.abort();
+  subjectsController = null;
 }
 
 let historyController: AbortController | null = null;
 
 export async function fetchAnalyticsHistory(
-  viewKey: string,
   subjectId: string,
 ): Promise<AnalyticsHistoryEvent[]> {
   abortFetchAnalyticsHistory();
@@ -49,11 +64,7 @@ export async function fetchAnalyticsHistory(
   try {
     const { events } = await request<{ events: AnalyticsHistoryEvent[] }>(
       `${SUBJECTS_PATH}/${encodeURIComponent(subjectId)}/events`,
-      {
-        headers: { "X-Analytics-Key": viewKey },
-        signal: controller.signal,
-      },
-      "omit",
+      { signal: controller.signal },
     );
     controller.signal.throwIfAborted();
     return events;
