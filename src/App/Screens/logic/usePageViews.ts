@@ -1,12 +1,16 @@
 import { useEffect, useRef } from "react";
 import { createPath, type Location } from "react-router";
+import type { AnalyticsEvent } from "@/lib/api";
 import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
-import type { Channel } from "./useChannels";
 
-type PageView = { channel: Channel; occurredAt: number };
+type PageViewChannel = Extract<
+  AnalyticsEvent,
+  { type: "page_viewed" }
+>["payload"]["channel"];
+type PageView = { channel: PageViewChannel; occurredAt: number };
 
 export function usePageViews(
-  channel: Channel,
+  channel: PageViewChannel,
   location: Location,
   isCheckingSession: boolean,
 ) {

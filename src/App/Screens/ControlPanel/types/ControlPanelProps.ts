@@ -3,5 +3,4 @@ export interface ControlPanelProps {
   isFavoritesOpen: boolean;
   isLoginOpen: boolean;
   isSettingsOpen: boolean;
-  isAnalyticsOpen: boolean;
 }

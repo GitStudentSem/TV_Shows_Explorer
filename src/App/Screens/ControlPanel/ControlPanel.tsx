@@ -13,7 +13,6 @@ export function ControlPanel({
   isFavoritesOpen,
   isLoginOpen,
   isSettingsOpen,
-  isAnalyticsOpen,
 }: ControlPanelProps) {
   return (
     <div className={styles.panel}>
@@ -29,18 +28,13 @@ export function ControlPanel({
         </h2>
       )}
       {isLoginOpen && (
-        <h2 id="login-title" className={styles.title}>
+        <h2 className={styles.title}>
           <Glyph>⏻</Glyph> Вход
         </h2>
       )}
       {isSettingsOpen && (
         <h2 id="settings-title" className={styles.title}>
           <Glyph>⚙</Glyph> Настройки
-        </h2>
-      )}
-      {isAnalyticsOpen && (
-        <h2 id="analytics-title" className={styles.title}>
-          Аналитика
         </h2>
       )}
     </div>

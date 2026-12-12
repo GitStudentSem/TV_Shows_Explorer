@@ -10,11 +10,8 @@
   justify-self: start;
 }
 
-.channels {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+.settings {
+  text-align: center;
 }
 
 .favorites {
@@ -28,7 +25,7 @@
     justify-content: center;
   }
 
-  .channels {
+  .settings {
     flex: 0 0 100%;
   }
 }

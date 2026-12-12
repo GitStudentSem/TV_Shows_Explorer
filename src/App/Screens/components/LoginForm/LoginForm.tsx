@@ -1,8 +1,9 @@
-import { TvButton } from "../components/TvButton/TvButton";
-import styles from "./LoginScreen.module.css";
+import { TvButton } from "../TvButton/TvButton";
+import styles from "./LoginForm.module.css";
 import { usePresenter } from "./logic/usePresenter";
+import type { LoginFormProps } from "./types/LoginFormProps";
 
-export function LoginScreen() {
+export function LoginForm({ defaultReturnTo }: LoginFormProps) {
   const {
     email,
     handleEmailChange,
@@ -11,7 +12,7 @@ export function LoginScreen() {
     submitLabel,
     hasError,
     errorText,
-  } = usePresenter();
+  } = usePresenter(defaultReturnTo);
 
   return (
     <section className={styles.panel} aria-labelledby="login-title">

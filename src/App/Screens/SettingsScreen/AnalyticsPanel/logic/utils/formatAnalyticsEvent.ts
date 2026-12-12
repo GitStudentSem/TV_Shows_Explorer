@@ -5,12 +5,12 @@ const CHANNEL_NAMES = {
   favorites: "Избранное",
   settings: "Настройки",
   login: "Вход",
-  analytics: "Аналитика",
 } as const;
 
 export function formatAnalyticsEvent({ type, payload }: AnalyticsHistoryEvent) {
   switch (type) {
     case "page_viewed":
+      if (payload.channel === "analytics") return "Открыл раздел «Аналитика»";
       return `Открыл канал «${CHANNEL_NAMES[payload.channel]}»`;
     case "search_input_changed":
       return `Изменил запрос (длина ${payload.lengthRange.replace("-", "–")})`;

@@ -1,29 +1,24 @@
-import { featureFlagsStore } from "@/stores/FeatureFlagsStore";
-import { userStore } from "@/stores/UserStore";
+import { useNavigate } from "react-router";
+import {
+  SETTINGS_PATHS,
+  useCurrentChannel,
+} from "@/App/Screens/logic/useChannels";
 
 export function usePresenter() {
-  const { status } = userStore;
-  const { flags, initialLoadFailed } = featureFlagsStore;
-  const entries = Object.entries(flags ?? {});
-  let statusText = "";
-
-  if (status === "checking") {
-    statusText = "Проверяем вход…";
-  } else if (flags === null) {
-    statusText = initialLoadFailed
-      ? "Не удалось загрузить флаги. Повторяем попытку…"
-      : "Загружаем флаги…";
-  } else if (entries.length === 0) {
-    statusText = "Нет зарегистрированных флагов.";
-  }
+  const { settingsSection } = useCurrentChannel();
+  const navigate = useNavigate();
+  const isFlagsOpen = settingsSection === "flags";
+  const isAnalyticsOpen = settingsSection === "analytics";
 
   return {
-    isGuest: status === "guest",
-    hasFlags: status === "authorized" && entries.length > 0,
-    statusText,
-    flags:
-      status === "authorized"
-        ? entries.map(([name, value]) => ({ name, isEnabled: value === true }))
-        : [],
+    isFlagsOpen,
+    isAnalyticsOpen,
+    isLoginOpen: settingsSection === "login",
+    openFlags: () => {
+      if (!isFlagsOpen) navigate(SETTINGS_PATHS.flags);
+    },
+    openAnalytics: () => {
+      if (!isAnalyticsOpen) navigate(SETTINGS_PATHS.analytics);
+    },
   };
 }

@@ -1,4 +1,4 @@
-import type { LoginErrorCode } from "./tasks/login";
+import type { LoginErrorCode } from "../tasks/login";
 
 const ERROR_TEXT: Record<LoginErrorCode, string> = {
   "invalid-email": "Похоже, в адресе опечатка. Проверьте email.",

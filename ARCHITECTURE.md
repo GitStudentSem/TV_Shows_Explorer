@@ -238,7 +238,7 @@ _Почему:_ изменение и его откат — две полови�
 
 **8.7. Расхождения текущего кода с правилами урока 5.**
 
-- В `LoginScreen`, `Toast`, `NoSignal` и `ShowCard` файлы с утилитами Presenter лежат прямо в `logic/`. В `PageSwitch` функция `toDigits` определена в самом `usePresenter.ts`. По правилам 3.4 и 11.4 этим утилитам отведена папка `logic/utils/`.
+- В `Toast`, `NoSignal` и `ShowCard` файлы с утилитами Presenter лежат прямо в `logic/`. В `PageSwitch` функция `toDigits` определена в самом `usePresenter.ts`. По правилам 3.4 и 11.4 этим утилитам отведена папка `logic/utils/`.
 - У серверной задачи `searchShows` точка входа — `server/src/tasks/searchShows/searchShows.ts`. По правилу 3.5 точка входа задачи-папки называется `index.ts`.
 
 **8.8. Глобальные папки клиента лежат в `src/`:**

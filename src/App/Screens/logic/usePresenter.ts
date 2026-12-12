@@ -10,13 +10,17 @@ export function usePresenter() {
   const {
     channel,
     location,
+    settingsSection,
     toggleFavorites,
     toggleSettings,
-    toggleAnalytics,
   } = useChannel();
   const isFavoritesOpen = channel === "favorites";
   const isCheckingSession = userStore.status === "checking";
-  usePageViews(channel, location, isCheckingSession);
+  const viewedChannel =
+    settingsSection === "analytics" || settingsSection === "login"
+      ? settingsSection
+      : channel;
+  usePageViews(viewedChannel, location, isCheckingSession);
 
   return {
     isWarmingUp,
@@ -26,9 +30,7 @@ export function usePresenter() {
     isFavoritesVisible: isFavoritesOpen && !isCheckingSession,
     isLoginOpen: channel === "login",
     isSettingsOpen: channel === "settings",
-    isAnalyticsOpen: channel === "analytics",
     toggleFavorites,
     toggleSettings,
-    toggleAnalytics,
   };
 }

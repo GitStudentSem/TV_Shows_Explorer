@@ -1,8 +1,8 @@
-import { TvButton } from "../components/TvButton/TvButton";
-import styles from "./AnalyticsScreen.module.css";
+import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
+import styles from "./AnalyticsPanel.module.css";
 import { usePresenter } from "./logic/usePresenter";
 
-export function AnalyticsScreen() {
+export function AnalyticsPanel() {
   const {
     hasAccess,
     viewKey,
@@ -21,7 +21,7 @@ export function AnalyticsScreen() {
   } = usePresenter();
 
   return (
-    <section className={styles.panel} aria-labelledby="analytics-title">
+    <section className={styles.panel} aria-label="Аналитика">
       {hasAccess ? (
         <div className={styles.content}>
           <nav className={styles.subjects} aria-labelledby="analytics-subjects">

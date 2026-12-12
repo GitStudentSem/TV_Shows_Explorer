@@ -16,8 +16,6 @@ export function Footer({
   isSearchOpen,
   isSettingsOpen,
   onToggleSettings,
-  isAnalyticsOpen,
-  onToggleAnalytics,
 }: FooterProps) {
   return (
     <footer className={styles.footer}>
@@ -28,12 +26,9 @@ export function Footer({
           <SearchPagination isSearchOpen={isSearchOpen} />
         )}
       </div>
-      <div className={styles.channels}>
+      <div className={styles.settings}>
         <TvButton aria-pressed={isSettingsOpen} onClick={onToggleSettings}>
           <Glyph>⚙</Glyph> Настройки
-        </TvButton>
-        <TvButton aria-pressed={isAnalyticsOpen} onClick={onToggleAnalytics}>
-          Аналитика
         </TvButton>
       </div>
       <div className={styles.favorites}>
