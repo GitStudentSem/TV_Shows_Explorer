@@ -1,5 +1,5 @@
 import { makeAutoObservable, observableRef } from "mobx";
-import type { FeatureFlags } from "../api/featureFlags";
+import type { FeatureFlags } from "../lib/api";
 
 export class FeatureFlagsStore {
   flags: FeatureFlags | null = null;

@@ -1,4 +1,4 @@
-import type { Show } from "@/api/shows";
+import type { Show } from "@/lib/api";
 import { getTextFromHtml } from "@/lib/html-text";
 
 export function getPlainText(html: string | null): string {

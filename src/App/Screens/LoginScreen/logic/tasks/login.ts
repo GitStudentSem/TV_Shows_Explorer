@@ -1,5 +1,4 @@
-import { postLogin } from "@/api/auth";
-import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import { type ApiErrorCode, postLogin, toApiErrorCode } from "@/lib/api";
 import { userStore } from "@/stores/UserStore";
 import { loadFavoriteIds } from "@/tasks/loadFavoriteIds";
 

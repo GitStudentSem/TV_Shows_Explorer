@@ -1,7 +1,7 @@
-import { request } from "./client";
-import { clearToken, getToken, saveToken } from "./token";
+import { request } from "../core/client";
+import { clearToken, getToken, saveToken } from "../core/token";
 
-/** Кто вошёл. Токен сюда не входит: он деталь api/. */
+/** Кто вошёл. Токен сюда не входит: он деталь модуля API. */
 export interface CurrentUser {
   email: string;
 }

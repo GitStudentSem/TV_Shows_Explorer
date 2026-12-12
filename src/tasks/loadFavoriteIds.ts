@@ -1,5 +1,8 @@
-import { type ApiErrorCode, toApiErrorCode } from "../api/client";
-import { fetchFavoriteIds } from "../api/favorites";
+import {
+  type ApiErrorCode,
+  fetchFavoriteIds,
+  toApiErrorCode,
+} from "../lib/api";
 import { favoritesStore } from "../stores/FavoritesStore";
 import { userStore } from "../stores/UserStore";
 import { endSession } from "./endSession";

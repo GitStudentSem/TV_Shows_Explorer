@@ -1,5 +1,9 @@
-import { type ApiErrorCode, isAbortError, toApiErrorCode } from "../api/client";
-import { fetchFavoritesPage } from "../api/favorites";
+import {
+  type ApiErrorCode,
+  fetchFavoritesPage,
+  isAbortError,
+  toApiErrorCode,
+} from "../lib/api";
 import { favoritesPageStore } from "../stores/FavoritesPageStore";
 import { userStore } from "../stores/UserStore";
 import { endSession } from "./endSession";
@@ -10,7 +14,7 @@ export interface LoadFavoritesPageResult {
 
 /**
  * Загрузить страницу избранного по номеру из стора. Вызывают открытие канала,
- * переключатель страниц и «Повторить». Устаревший запрос отменяет `api/` (8.9.1).
+ * переключатель страниц и «Повторить». Устаревший запрос отменяет `lib/api` (8.9.1).
  */
 export async function loadFavoritesPage(): Promise<LoadFavoritesPageResult> {
   const { email, isAuthorized } = userStore;

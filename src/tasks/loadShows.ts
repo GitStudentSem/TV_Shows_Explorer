@@ -1,5 +1,10 @@
-import { type ApiErrorCode, isAbortError, toApiErrorCode } from "../api/client";
-import { abortFetchShows, fetchShows } from "../api/shows";
+import {
+  type ApiErrorCode,
+  abortFetchShows,
+  fetchShows,
+  isAbortError,
+  toApiErrorCode,
+} from "../lib/api";
 import { searchStore } from "../stores/SearchStore";
 
 export interface LoadShowsResult {
@@ -9,7 +14,7 @@ export interface LoadShowsResult {
 /**
  * Загрузить страницу выдачи по текущим параметрам из стора. Вызывают задачи,
  * которые эти параметры меняют, и «Повторить» после ошибки.
- * Устаревший запрос отменяет `api/` (8.9.1), отмена ошибкой не считается (8.10).
+ * Устаревший запрос отменяет `lib/api` (8.9.1), отмена ошибкой не считается (8.10).
  */
 export async function loadShows(): Promise<LoadShowsResult> {
   const { term, genre, page } = searchStore;

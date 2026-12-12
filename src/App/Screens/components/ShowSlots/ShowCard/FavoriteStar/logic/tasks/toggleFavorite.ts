@@ -1,6 +1,10 @@
-import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
-import { deleteFavorite, putFavorite } from "@/api/favorites";
-import type { Show } from "@/api/shows";
+import type { Show } from "@/lib/api";
+import {
+  type ApiErrorCode,
+  deleteFavorite,
+  putFavorite,
+  toApiErrorCode,
+} from "@/lib/api";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { endSession } from "@/tasks/endSession";
 

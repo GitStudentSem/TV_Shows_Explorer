@@ -1,4 +1,4 @@
-import type { ApiErrorCode } from "@/api/client";
+import type { ApiErrorCode } from "@/lib/api";
 
 export interface NoSignalProps {
   error: ApiErrorCode | null;

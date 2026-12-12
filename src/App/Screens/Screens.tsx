@@ -2,6 +2,7 @@ import { observer } from "mobx-react-lite";
 import { ControlPanel } from "./ControlPanel/ControlPanel";
 import { Loading } from "./components/Loading/Loading";
 import { FavoritesScreen } from "./FavoritesScreen/FavoritesScreen";
+import { FeatureFlagsSync } from "./FeatureFlagsSync/FeatureFlagsSync";
 import { Footer } from "./Footer/Footer";
 import { Header } from "./Header/Header";
 import { LoginScreen } from "./LoginScreen/LoginScreen";
@@ -31,6 +32,7 @@ export const Screens = observer(function Screens() {
 
   return (
     <main className={styles.tv}>
+      <FeatureFlagsSync />
       <Header />
       <ControlPanel
         isFavoritesOpen={isFavoritesOpen}

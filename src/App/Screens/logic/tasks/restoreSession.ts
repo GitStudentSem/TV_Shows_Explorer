@@ -1,5 +1,9 @@
-import { fetchMe, hasToken } from "@/api/auth";
-import { type ApiErrorCode, toApiErrorCode } from "@/api/client";
+import {
+  type ApiErrorCode,
+  fetchMe,
+  hasToken,
+  toApiErrorCode,
+} from "@/lib/api";
 import { userStore } from "@/stores/UserStore";
 import { endSession } from "@/tasks/endSession";
 import { loadFavoriteIds } from "@/tasks/loadFavoriteIds";
@@ -22,7 +26,7 @@ export async function restoreSession(): Promise<RestoreSessionResult> {
     const user = await fetchMe();
     userStore.setUser(user.email);
   } catch (error) {
-    // 401: сервер забыл сессию, токен api/ уже стёр. Сеть: пускаем гостем,
+    // 401: сервер забыл сессию, токен уже стёрт в API. Сеть: пускаем гостем,
     // токен остаётся, при следующем запуске попробуем снова.
     endSession();
     return { error: toApiErrorCode(error) };
