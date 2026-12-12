@@ -1,7 +1,7 @@
-import { STORAGE_NAMES } from "../constants/storageNames";
+import { STORAGE_NAMES } from "@/constants/storageNames";
 
 /**
- * Токен сессии — деталь транспорта, его знает только api/ (7.6).
+ * Токен сессии — деталь транспорта, его знает только модуль API (7.6).
  * Держим в памяти и дублируем в localStorage, чтобы вход пережил F5.
  */
 let token: string | null = load();

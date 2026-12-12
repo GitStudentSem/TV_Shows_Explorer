@@ -1,4 +1,4 @@
-import { request } from "./client";
+import { request } from "../core/client";
 
 export type FeatureFlags = Readonly<Partial<Record<string, boolean>>>;
 

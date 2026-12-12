@@ -1,4 +1,4 @@
-import type { Show } from "@/api/shows";
+import type { Show } from "@/lib/api";
 
 export interface FavoriteStarProps {
   show: Show;

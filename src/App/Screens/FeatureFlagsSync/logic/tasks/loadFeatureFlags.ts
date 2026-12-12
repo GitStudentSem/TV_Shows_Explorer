@@ -1,5 +1,9 @@
-import { type ApiErrorCode, isAbortError, toApiErrorCode } from "@/api/client";
-import { fetchFeatureFlags } from "@/api/featureFlags";
+import {
+  type ApiErrorCode,
+  fetchFeatureFlags,
+  isAbortError,
+  toApiErrorCode,
+} from "@/lib/api";
 import { featureFlagsStore } from "@/stores/FeatureFlagsStore";
 
 export interface LoadFeatureFlagsResult {

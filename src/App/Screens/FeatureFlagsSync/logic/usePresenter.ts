@@ -1,11 +1,11 @@
 import { useEffect } from "react";
-import { abortFetchFeatureFlags } from "@/api/featureFlags";
+import { abortFetchFeatureFlags } from "@/lib/api";
 import { usePageVisibility } from "@/lib/page-visibility";
 import { loadFeatureFlags } from "./tasks/loadFeatureFlags";
 
 const POLL_INTERVAL_MS = 5000;
 
-export function useFeatureFlagsSync() {
+export function usePresenter() {
   const isPageVisible = usePageVisibility();
 
   useEffect(() => {

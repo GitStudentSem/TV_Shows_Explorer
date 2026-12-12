@@ -1,4 +1,4 @@
-import { postLogout } from "@/api/auth";
+import { postLogout } from "@/lib/api";
 import { endSession } from "@/tasks/endSession";
 
 /** Сразу завершаем локальную сессию, затем уведомляем сервер. */

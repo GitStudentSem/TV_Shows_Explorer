@@ -1,4 +1,4 @@
-import { request } from "./client";
+import { request } from "../core/client";
 import type { Show } from "./shows";
 
 /** Одна страница избранного: пагинацию считает сервер (9.1). */

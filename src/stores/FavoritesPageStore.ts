@@ -1,6 +1,5 @@
 import { makeAutoObservable, observableRef } from "mobx";
-import type { ApiErrorCode } from "../api/client";
-import type { FavoritesPage } from "../api/favorites";
+import type { ApiErrorCode, FavoritesPage } from "../lib/api";
 
 export type FavoritesPageStatus = "loading" | "ready" | "error";
 

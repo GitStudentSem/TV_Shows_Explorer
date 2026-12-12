@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
-import type { Show } from "@/api/shows";
+import type { Show } from "@/lib/api";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { toastStore } from "@/stores/ToastStore";
 import { userStore } from "@/stores/UserStore";

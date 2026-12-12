@@ -1,4 +1,4 @@
-import { request } from "./client";
+import { request } from "../core/client";
 
 export interface Health {
   status: "ok";
