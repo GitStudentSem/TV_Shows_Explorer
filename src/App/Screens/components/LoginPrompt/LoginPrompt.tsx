@@ -3,8 +3,8 @@ import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import { usePresenter } from "./logic/usePresenter";
 import type { LoginPromptProps } from "./types/LoginPromptProps";
 
-export function LoginPrompt({ title, from }: LoginPromptProps) {
-  const { handleLogin } = usePresenter(from);
+export function LoginPrompt({ title, from, loginPath }: LoginPromptProps) {
+  const { handleLogin } = usePresenter(from, loginPath);
 
   return (
     <OffAir title={title} role="status">

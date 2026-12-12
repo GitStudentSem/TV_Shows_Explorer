@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { getFeatureFlags } from "../tasks/getFeatureFlags.ts";
 import { setFeatureFlag } from "../tasks/setFeatureFlag.ts";
-import { requireUser } from "./requireUser.ts";
+import { getUserEmail, requireUser } from "./requireUser.ts";
 
 export const featureFlagsRouter = Router();
 
@@ -21,7 +21,7 @@ featureFlagsRouter.put<"/:name">("/:name", requireUser, (req, res) => {
     return;
   }
 
-  const result = setFeatureFlag(req.params.name, value);
+  const result = setFeatureFlag(getUserEmail(res), req.params.name, value);
   if (result.error) {
     res.status(404).json({ error: result.error });
     return;

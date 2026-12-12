@@ -1,11 +1,11 @@
 import { type ChangeEvent, type FormEvent, useState } from "react";
 import { useLocation, useNavigate } from "react-router";
-import { getLoginErrorText } from "./getLoginErrorText";
 import { type LoginErrorCode, login } from "./tasks/login";
+import { getLoginErrorText } from "./utils/getLoginErrorText";
 
 type RouteState = { from?: string };
 
-export function usePresenter() {
+export function usePresenter(defaultReturnTo = "/") {
   // Ввод, ожидание и ошибка нужны только этой форме — локальное состояние (7.5).
   const [email, setEmail] = useState("");
   const [isPending, setIsPending] = useState(false);
@@ -13,7 +13,7 @@ export function usePresenter() {
   const navigate = useNavigate();
   // Откуда пришли на вход: туда и вернёмся (например, в избранное).
   const state = useLocation().state as RouteState;
-  const from = state?.from ?? "/";
+  const from = state?.from ?? defaultReturnTo;
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();

@@ -3,7 +3,7 @@ import { authenticate } from "../tasks/authenticate.ts";
 
 /** Токен из заголовка `Authorization: Bearer <token>` или null, если заголовка нет. */
 export function readToken(req: Request): string | null {
-  const match = /^Bearer (.+)$/.exec(req.headers.authorization ?? "");
+  const match = /^Bearer +(.+)$/i.exec(req.headers.authorization ?? "");
   return match?.[1] ?? null;
 }
 

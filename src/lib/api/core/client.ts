@@ -8,14 +8,18 @@ export type ApiErrorCode =
   | "network"
   | "rate-limit"
   | "server"
+  | "forbidden"
   | "unauthorized" // 401: токена нет или сервер его забыл (Render заснул)
   | "bad-request"; // 400: сервер отверг параметры, например кривой email
 
 const STATUS_CODE: Partial<Record<number, ApiErrorCode>> = {
   400: "bad-request",
   401: "unauthorized",
+  403: "forbidden",
   429: "rate-limit",
 };
+
+type RequestSession = "default" | "preserve" | "omit";
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode;
@@ -44,8 +48,9 @@ export function toApiErrorCode(error: unknown): ApiErrorCode {
 export async function request<T>(
   path: string,
   init: RequestInit = {},
+  session: RequestSession = "default",
 ): Promise<T> {
-  const token = getToken();
+  const token = session === "omit" ? null : getToken();
   const headers = new Headers(init.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
@@ -60,7 +65,13 @@ export async function request<T>(
   if (!response.ok) {
     // Сервер не знает этот токен: хранить его дальше бессмысленно.
     // Стираем, только если за время запроса не появился новый (вошли заново).
-    if (response.status === 401 && getToken() === token) clearToken();
+    if (
+      response.status === 401 &&
+      session === "default" &&
+      getToken() === token
+    ) {
+      clearToken();
+    }
     throw new ApiError(STATUS_CODE[response.status] ?? "server");
   }
   if (response.status === 204) return undefined as T;

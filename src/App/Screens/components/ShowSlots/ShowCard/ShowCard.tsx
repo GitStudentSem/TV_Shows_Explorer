@@ -10,6 +10,8 @@ export function ShowCard({ show, variant }: ShowCardProps) {
     cardClassName,
     name,
     url,
+    handleOpen,
+    handleAuxOpen,
     hasRating,
     rating,
     meta,
@@ -28,7 +30,13 @@ export function ShowCard({ show, variant }: ShowCardProps) {
         <div className={styles.body}>
           <div className={styles.heading}>
             <h2 className={styles.title}>
-              <a href={url} target="_blank" rel="noreferrer">
+              <a
+                href={url}
+                target="_blank"
+                rel="noreferrer"
+                onClick={handleOpen}
+                onAuxClick={handleAuxOpen}
+              >
                 {name}
               </a>
             </h2>

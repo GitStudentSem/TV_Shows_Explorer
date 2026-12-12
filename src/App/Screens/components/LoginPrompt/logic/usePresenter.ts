@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router";
 
-export const usePresenter = (from: string) => {
+export const usePresenter = (from: string, loginPath = "/login") => {
   const navigate = useNavigate();
   return {
-    handleLogin: () => navigate("/login", { state: { from } }),
+    handleLogin: () => navigate(loginPath, { state: { from } }),
   };
 };

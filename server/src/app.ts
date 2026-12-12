@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import { analyticsRouter } from "./routes/analytics.ts";
 import { authRouter } from "./routes/auth.ts";
 import { favoritesRouter } from "./routes/favorites.ts";
 import { featureFlagsRouter } from "./routes/featureFlags.ts";
@@ -12,6 +13,7 @@ export function createApp() {
 
   // В проде разрешаем только домен клиента, локально — любой источник.
   app.use(cors({ origin: process.env.CORS_ORIGIN ?? true }));
+  app.use("/api/analytics", analyticsRouter);
   app.use(express.json());
 
   app.use("/api/health", healthRouter);

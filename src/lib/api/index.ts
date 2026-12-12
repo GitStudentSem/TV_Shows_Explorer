@@ -1,3 +1,16 @@
+export {
+  type AnalyticsEvent,
+  getSearchLengthRange,
+  postAnalyticsEvent,
+} from "./adapters/analytics";
+export {
+  type AnalyticsHistoryEvent,
+  type AnalyticsSubject,
+  abortFetchAnalyticsHistory,
+  abortFetchAnalyticsSubjects,
+  fetchAnalyticsHistory,
+  fetchAnalyticsSubjects,
+} from "./adapters/analyticsHistory";
 export { fetchMe, hasToken, postLogin, postLogout } from "./adapters/auth";
 export {
   deleteFavorite,

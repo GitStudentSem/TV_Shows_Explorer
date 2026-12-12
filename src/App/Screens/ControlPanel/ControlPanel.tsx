@@ -28,7 +28,7 @@ export function ControlPanel({
         </h2>
       )}
       {isLoginOpen && (
-        <h2 id="login-title" className={styles.title}>
+        <h2 className={styles.title}>
           <Glyph>⏻</Glyph> Вход
         </h2>
       )}

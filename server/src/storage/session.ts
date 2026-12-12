@@ -6,7 +6,7 @@ export function saveSession(token: string, email: string) {
 }
 
 export function findSessionEmail(token: string): string | undefined {
-  return session[token];
+  return Object.hasOwn(session, token) ? session[token] : undefined;
 }
 
 export function deleteSession(token: string) {

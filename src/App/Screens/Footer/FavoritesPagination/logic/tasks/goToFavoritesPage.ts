@@ -3,6 +3,7 @@ import {
   type LoadFavoritesPageResult,
   loadFavoritesPage,
 } from "@/tasks/loadFavoritesPage";
+import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 
 /**
  * Перейти на страницу избранного. Номер за пределами прижимаем к краю.
@@ -11,10 +12,14 @@ import {
 export async function goToFavoritesPage(
   page: number,
 ): Promise<LoadFavoritesPageResult> {
-  const { pageCount } = favoritesPageStore.result;
-  const nextPage = Math.min(Math.max(page, 1), pageCount);
-  if (nextPage === favoritesPageStore.page) return { error: null };
+  const { page: from, result } = favoritesPageStore;
+  const to = Math.min(Math.max(page, 1), result.pageCount);
+  if (to === from) return { error: null };
 
-  favoritesPageStore.setPage(nextPage);
+  favoritesPageStore.setPage(to);
+  void recordAnalyticsEvent({
+    type: "page_changed",
+    payload: { channel: "favorites", from, to },
+  });
   return loadFavoritesPage();
 }
