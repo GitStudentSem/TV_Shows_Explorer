@@ -1,4 +1,5 @@
 import { observer } from "mobx-react-lite";
+import { AnalyticsScreen } from "./AnalyticsScreen/AnalyticsScreen";
 import { ControlPanel } from "./ControlPanel/ControlPanel";
 import { Loading } from "./components/Loading/Loading";
 import { FavoritesScreen } from "./FavoritesScreen/FavoritesScreen";
@@ -26,8 +27,10 @@ export const Screens = observer(function Screens() {
     isFavoritesVisible,
     isLoginOpen,
     isSettingsOpen,
+    isAnalyticsOpen,
     toggleFavorites,
     toggleSettings,
+    toggleAnalytics,
   } = usePresenter();
 
   return (
@@ -39,6 +42,7 @@ export const Screens = observer(function Screens() {
         isLoginOpen={isLoginOpen}
         isSearchOpen={isSearchOpen}
         isSettingsOpen={isSettingsOpen}
+        isAnalyticsOpen={isAnalyticsOpen}
       />
       <TvScreen>
         {isSearchOpen && <SearchScreen isWarmingUp={isWarmingUp} />}
@@ -46,13 +50,16 @@ export const Screens = observer(function Screens() {
         {isFavoritesVisible && <FavoritesScreen />}
         {isLoginOpen && <LoginScreen />}
         {isSettingsOpen && <SettingsScreen />}
+        {isAnalyticsOpen && <AnalyticsScreen />}
       </TvScreen>
       <Footer
         isSearchOpen={isSearchOpen}
         isFavoritesOpen={isFavoritesOpen}
         isSettingsOpen={isSettingsOpen}
+        isAnalyticsOpen={isAnalyticsOpen}
         onToggleFavorites={toggleFavorites}
         onToggleSettings={toggleSettings}
+        onToggleAnalytics={toggleAnalytics}
       />
     </main>
   );

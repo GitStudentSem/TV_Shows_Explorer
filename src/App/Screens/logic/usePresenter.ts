@@ -7,7 +7,13 @@ import { useWarmUp } from "./useWarmUp";
 export function usePresenter() {
   useSessionRestore();
   const isWarmingUp = useWarmUp();
-  const { channel, location, toggleFavorites, toggleSettings } = useChannel();
+  const {
+    channel,
+    location,
+    toggleFavorites,
+    toggleSettings,
+    toggleAnalytics,
+  } = useChannel();
   const isFavoritesOpen = channel === "favorites";
   const isCheckingSession = userStore.status === "checking";
   usePageViews(channel, location, isCheckingSession);
@@ -20,7 +26,9 @@ export function usePresenter() {
     isFavoritesVisible: isFavoritesOpen && !isCheckingSession,
     isLoginOpen: channel === "login",
     isSettingsOpen: channel === "settings",
+    isAnalyticsOpen: channel === "analytics",
     toggleFavorites,
     toggleSettings,
+    toggleAnalytics,
   };
 }
