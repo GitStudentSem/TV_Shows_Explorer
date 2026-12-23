@@ -1,6 +1,7 @@
 export const CHANNEL_PATHS = {
   search: "/",
   favorites: "/favorites",
+  "upcoming-shows": "/upcoming-shows",
   login: "/login",
   settings: "/settings",
 } as const;

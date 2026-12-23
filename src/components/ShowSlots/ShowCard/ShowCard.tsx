@@ -1,4 +1,5 @@
 import { Glyph } from "~/ui-kit/Glyph/Glyph";
+import { BuyTicketButton } from "./BuyTicketButton/BuyTicketButton";
 import { FavoriteStar } from "./FavoriteStar/FavoriteStar";
 import { usePresenter } from "./logic/usePresenter";
 import { Poster } from "./Poster/Poster";
@@ -49,6 +50,8 @@ export function ShowCard({ show, variant }: ShowCardProps) {
               <FavoriteStar show={show} />
             </div>
           </div>
+
+          <BuyTicketButton showId={show.id} showName={name} />
 
           {hasMeta && <p className={styles.meta}>{meta}</p>}
 

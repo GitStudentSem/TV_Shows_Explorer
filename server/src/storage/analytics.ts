@@ -1,5 +1,15 @@
-type ContentChannel = "search" | "favorites";
-type Channel = ContentChannel | "login" | "settings" | "analytics";
+export const CONTENT_CHANNELS = ["search", "favorites"] as const;
+export const PAGE_VIEW_CHANNELS = [
+  ...CONTENT_CHANNELS,
+  "login",
+  "settings",
+  "analytics",
+  "booking",
+  "upcoming-shows",
+] as const;
+
+type ContentChannel = (typeof CONTENT_CHANNELS)[number];
+type Channel = (typeof PAGE_VIEW_CHANNELS)[number];
 type SearchLengthRange = "1-3" | "4-8" | "9+";
 type EmptyPayload = Record<string, never>;
 type ShowPayload = { showId: number; showName: string };

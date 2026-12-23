@@ -1,9 +1,11 @@
-import type { ClientAnalyticsEvent } from "../storage/analytics.ts";
+import {
+  type ClientAnalyticsEvent,
+  CONTENT_CHANNELS,
+  PAGE_VIEW_CHANNELS,
+} from "../storage/analytics.ts";
 
 const MAX_EVENT_AGE_MS = 24 * 60 * 60 * 1_000;
 const MAX_CLOCK_SKEW_MS = 5 * 60 * 1_000;
-const CONTENT_CHANNELS = ["search", "favorites"];
-const CHANNELS = [...CONTENT_CHANNELS, "login", "settings", "analytics"];
 const SEARCH_LENGTH_RANGES = ["1-3", "4-8", "9+"];
 
 type FieldValidator = (value: unknown) => boolean;
@@ -31,7 +33,7 @@ const isLengthRange: FieldValidator = (value) =>
   isOneOf(value, SEARCH_LENGTH_RANGES);
 
 const clientPayloadRules = {
-  page_viewed: { channel: (value) => isOneOf(value, CHANNELS) },
+  page_viewed: { channel: (value) => isOneOf(value, PAGE_VIEW_CHANNELS) },
   search_input_changed: { lengthRange: isLengthRange },
   search_cleared: {},
   search_started: {
@@ -87,12 +89,11 @@ function matchesPayload(
 function isClientEvent(
   body: unknown,
 ): body is ClientAnalyticsEvent & { occurredAt: unknown } {
+  const fields = ["type", "payload", "occurredAt"];
   return (
     isRecord(body) &&
-    Object.keys(body).length === 3 &&
-    ["type", "payload", "occurredAt"].every((key) =>
-      Object.hasOwn(body, key),
-    ) &&
+    Object.keys(body).length === fields.length &&
+    fields.every((key) => Object.hasOwn(body, key)) &&
     isClientType(body.type) &&
     matchesPayload(body.payload, clientPayloadRules[body.type])
   );

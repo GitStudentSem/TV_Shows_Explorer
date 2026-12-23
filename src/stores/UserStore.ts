@@ -7,6 +7,7 @@ export type UserStatus = "checking" | "guest" | "authorized";
 export class UserStore {
   email: string | null = null;
   status: UserStatus = "checking";
+  revision = 0;
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
@@ -17,11 +18,13 @@ export class UserStore {
   }
 
   setUser(email: string) {
+    this.revision += 1;
     this.email = email;
     this.status = "authorized";
   }
 
   setGuest() {
+    this.revision += 1;
     this.email = null;
     this.status = "guest";
   }

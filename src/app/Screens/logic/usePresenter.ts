@@ -11,8 +11,10 @@ export function usePresenter() {
     channel,
     location,
     settingsSection,
+    bookingRoute,
     toggleFavorites,
     toggleSettings,
+    toggleUpcomingShows,
   } = useChannel();
   const isFavoritesOpen = channel === "favorites";
   const isCheckingSession = userStore.status === "checking";
@@ -30,7 +32,10 @@ export function usePresenter() {
     isFavoritesVisible: isFavoritesOpen && !isCheckingSession,
     isLoginOpen: channel === "login",
     isSettingsOpen: channel === "settings",
+    bookingRoute,
+    isUpcomingShowsOpen: channel === "upcoming-shows",
     toggleFavorites,
     toggleSettings,
+    toggleUpcomingShows,
   };
 }

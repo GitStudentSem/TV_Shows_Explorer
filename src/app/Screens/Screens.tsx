@@ -1,10 +1,12 @@
 import { observer } from "mobx-react-lite";
 import { Loading } from "~/components/Loading/Loading";
 import { FeatureFlagsSync } from "~/features/feature-flags";
+import { BookingFlow } from "~/flows/booking/BookingFlow/BookingFlow";
 import { Favorites } from "~/routes/Favorites/Favorites";
 import { Login } from "~/routes/Login/Login";
 import { Search } from "~/routes/Search/Search";
 import { Settings } from "~/routes/Settings/Settings";
+import { UpcomingShows } from "~/routes/UpcomingShows/UpcomingShows";
 import { ControlPanel } from "./ControlPanel/ControlPanel";
 import { Footer } from "./Footer/Footer";
 import { Header } from "./Header/Header";
@@ -26,8 +28,11 @@ export const Screens = observer(function Screens() {
     isFavoritesVisible,
     isLoginOpen,
     isSettingsOpen,
+    bookingRoute,
+    isUpcomingShowsOpen,
     toggleFavorites,
     toggleSettings,
+    toggleUpcomingShows,
   } = usePresenter();
 
   return (
@@ -46,13 +51,17 @@ export const Screens = observer(function Screens() {
         {isFavoritesVisible && <Favorites />}
         {isLoginOpen && <Login />}
         {isSettingsOpen && <Settings />}
+        {bookingRoute && <BookingFlow route={bookingRoute} />}
+        {isUpcomingShowsOpen && <UpcomingShows />}
       </TvScreen>
       <Footer
         isSearchOpen={isSearchOpen}
         isFavoritesOpen={isFavoritesOpen}
         isSettingsOpen={isSettingsOpen}
+        isUpcomingShowsOpen={isUpcomingShowsOpen}
         onToggleFavorites={toggleFavorites}
         onToggleSettings={toggleSettings}
+        onToggleUpcomingShows={toggleUpcomingShows}
       />
     </main>
   );

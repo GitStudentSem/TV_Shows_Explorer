@@ -8,3 +8,7 @@ export function getFeatureFlagsState() {
 export function isShowCardRedesignEnabled(): boolean {
   return featureFlagsStore.isShowCardRedesignEnabled;
 }
+
+export function readMovieTicketBookingFlag(): boolean | undefined {
+  return featureFlagsStore.flags?.["movie-ticket-booking"];
+}

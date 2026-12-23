@@ -32,4 +32,15 @@ export {
   type Show,
   type ShowsPage,
 } from "./adapters/shows";
+export {
+  type BookingHall,
+  type BookingOptions,
+  type BookingSeat,
+  type BookingSession,
+  fetchBookingOptions,
+  fetchUpcomingTickets,
+  postTicket,
+  type Ticket,
+  type TicketRequest,
+} from "./adapters/tickets";
 export { type ApiErrorCode, isAbortError, toApiErrorCode } from "./core/client";

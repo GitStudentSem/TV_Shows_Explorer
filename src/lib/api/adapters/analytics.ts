@@ -1,7 +1,13 @@
 import { request } from "../core/client";
 
 type ContentChannel = "search" | "favorites";
-type Channel = ContentChannel | "login" | "settings" | "analytics";
+type Channel =
+  | ContentChannel
+  | "login"
+  | "settings"
+  | "analytics"
+  | "booking"
+  | "upcoming-shows";
 type SearchLengthRange = "1-3" | "4-8" | "9+";
 type EmptyPayload = Record<string, never>;
 

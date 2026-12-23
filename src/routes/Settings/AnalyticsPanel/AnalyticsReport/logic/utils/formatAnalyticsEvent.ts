@@ -5,6 +5,8 @@ const CHANNEL_NAMES = {
   favorites: "Избранное",
   settings: "Настройки",
   login: "Вход",
+  booking: "Оформление билета",
+  "upcoming-shows": "Предстоящие шоу",
 } as const;
 
 export function formatAnalyticsEvent({ type, payload }: AnalyticsHistoryEvent) {

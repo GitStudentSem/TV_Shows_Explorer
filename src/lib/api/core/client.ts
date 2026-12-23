@@ -9,6 +9,7 @@ export type ApiErrorCode =
   | "rate-limit"
   | "server"
   | "forbidden"
+  | "not-found"
   | "unauthorized" // 401: токена нет или сервер его забыл (Render заснул)
   | "bad-request"; // 400: сервер отверг параметры, например кривой email
 
@@ -16,6 +17,7 @@ const STATUS_CODE: Partial<Record<number, ApiErrorCode>> = {
   400: "bad-request",
   401: "unauthorized",
   403: "forbidden",
+  404: "not-found",
   429: "rate-limit",
 };
 

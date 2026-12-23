@@ -1,0 +1,57 @@
+import { request } from "../core/client";
+import type { Show } from "./shows";
+
+export interface BookingSession {
+  id: string;
+  startsAt: string;
+}
+
+export interface BookingSeat {
+  id: string;
+  label: string;
+}
+
+export interface BookingHall {
+  id: string;
+  name: string;
+  sessions: BookingSession[];
+  seats: (BookingSeat & { available: boolean })[];
+}
+
+export interface BookingOptions {
+  show: Pick<Show, "id" | "name">;
+  halls: BookingHall[];
+}
+
+export interface TicketRequest {
+  requestId: string;
+  showId: number;
+  hallId: string;
+  sessionId: string;
+  seatId: string;
+}
+
+export interface Ticket {
+  id: string;
+  show: BookingOptions["show"];
+  hall: Pick<BookingHall, "id" | "name">;
+  session: BookingSession;
+  seat: BookingSeat;
+}
+
+export function fetchBookingOptions(showId: number): Promise<BookingOptions> {
+  return request<BookingOptions>(`/api/shows/${showId}/booking-options`);
+}
+
+export function postTicket(ticket: TicketRequest): Promise<Ticket> {
+  return request<Ticket>("/api/tickets", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(ticket),
+  });
+}
+
+export async function fetchUpcomingTickets(): Promise<Ticket[]> {
+  const { tickets } = await request<{ tickets: Ticket[] }>("/api/tickets");
+  return tickets;
+}

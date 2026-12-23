@@ -10,22 +10,25 @@
   justify-self: start;
 }
 
-.settings {
-  text-align: center;
+.channels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .favorites {
   justify-self: end;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
   }
 
-  .settings {
+  .channels {
     flex: 0 0 100%;
   }
 }
