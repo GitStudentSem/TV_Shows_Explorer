@@ -67,7 +67,14 @@ export function postTicket(
   );
 }
 
-export async function fetchUpcomingTickets(): Promise<Ticket[]> {
-  const { tickets } = await request<{ tickets: Ticket[] }>("/api/tickets");
+export async function fetchUpcomingTickets(
+  isCurrent: () => boolean,
+): Promise<Ticket[]> {
+  // Start a fresh read even while an earlier session's request is pending.
+  const { tickets } = await request<{ tickets: Ticket[] }>(
+    "/api/tickets",
+    { cache: "no-store" },
+    { isCurrent },
+  );
   return tickets;
 }

@@ -1,0 +1,58 @@
+.screen {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  padding: clamp(8px, 2vw, 16px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+
+.screen:focus-visible {
+  outline-offset: -3px;
+}
+
+.title {
+  margin-bottom: 16px;
+  color: var(--yellow);
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 1.5rem);
+  font-weight: 400;
+}
+
+.tickets {
+  display: grid;
+  gap: 12px;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+.ticket {
+  padding: 12px;
+  border: 2px solid var(--panel-line);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.ticket::marker {
+  color: var(--teal);
+}
+
+.show {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+  row-gap: 4px;
+  color: var(--muted);
+}
+
+@media (max-width: 560px) {
+  .screen {
+    max-height: 75dvh;
+  }
+}
