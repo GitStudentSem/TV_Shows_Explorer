@@ -1,4 +1,4 @@
-import { request } from "../core/client";
+import { request, tryPostBeacon } from "../core/client";
 
 type ContentChannel = "search" | "favorites";
 type Channel = ContentChannel | "login" | "settings" | "analytics";
@@ -45,22 +45,25 @@ export type AnalyticsEvent =
   | { type: "load_retried"; payload: { channel: ContentChannel } }
   | { type: "login_submitted"; payload: EmptyPayload };
 
-export function postAnalyticsEvent(
-  { type, payload }: AnalyticsEvent,
-  occurredAt: number,
-  author: "guest" | "session",
+export type TimedAnalyticsEvent = AnalyticsEvent & { occurredAt: string };
+
+const EVENTS_PATH = "/api/analytics/events";
+
+export async function postAnalyticsEvents(
+  events: TimedAnalyticsEvent[],
+  token: string | null,
 ): Promise<void> {
-  return request<void>(
-    "/api/analytics/events",
+  const body = JSON.stringify(events);
+  if (token === null && tryPostBeacon(EVENTS_PATH, body)) return;
+
+  await request<void>(
+    EVENTS_PATH,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        type,
-        payload,
-        occurredAt: new Date(occurredAt).toISOString(),
-      }),
+      body,
+      keepalive: true,
     },
-    author === "guest" ? "omit" : "preserve",
+    { token },
   );
 }

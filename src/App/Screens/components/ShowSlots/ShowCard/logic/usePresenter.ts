@@ -1,13 +1,11 @@
 import type { MouseEvent } from "react";
-import { useCurrentChannel } from "@/App/Screens/logic/useChannels";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import styles from "../ShowCard.module.css";
 import guideStyles from "../TvGuide.module.css";
 import type { ShowCardProps } from "../types/ShowCardProps";
 import { getMeta, getPlainText } from "./formatShow";
+import { recordShowOpen } from "./utils/recordShowOpen";
 
-export function usePresenter({ show, variant }: ShowCardProps) {
-  const { channel } = useCurrentChannel();
+export function usePresenter({ show, variant, channel }: ShowCardProps) {
   const summary = getPlainText(show.summary);
   const meta = getMeta(show);
   const cardClassName =
@@ -16,11 +14,7 @@ export function usePresenter({ show, variant }: ShowCardProps) {
       : styles.card;
 
   const handleOpen = () => {
-    if (channel !== "search" && channel !== "favorites") return;
-    void recordAnalyticsEvent({
-      type: "show_opened",
-      payload: { showId: show.id, showName: show.name, channel },
-    });
+    recordShowOpen(show, channel);
   };
 
   return {

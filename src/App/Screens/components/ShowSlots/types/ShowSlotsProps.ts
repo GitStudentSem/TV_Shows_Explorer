@@ -1,5 +1,6 @@
 import type { Show } from "@/lib/api";
+import type { ShowCardProps } from "../ShowCard/types/ShowCardProps";
 
-export interface ShowSlotsProps {
-  shows: Show[];
-}
+export type ShowSlotsProps =
+  | { shows: Show[]; channel: ShowCardProps["channel"] }
+  | { shows?: undefined; channel?: undefined };

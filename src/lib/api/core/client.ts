@@ -19,7 +19,7 @@ const STATUS_CODE: Partial<Record<number, ApiErrorCode>> = {
   429: "rate-limit",
 };
 
-type RequestSession = "default" | "preserve" | "omit";
+type RequestSession = "default" | { token: string | null };
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode;
@@ -50,7 +50,7 @@ export async function request<T>(
   init: RequestInit = {},
   session: RequestSession = "default",
 ): Promise<T> {
-  const token = session === "omit" ? null : getToken();
+  const token = session === "default" ? getToken() : session.token;
   const headers = new Headers(init.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
 
@@ -76,4 +76,14 @@ export async function request<T>(
   }
   if (response.status === 204) return undefined as T;
   return response.json() as Promise<T>;
+}
+
+export function tryPostBeacon(path: string, body: string): boolean {
+  try {
+    return (
+      globalThis.navigator?.sendBeacon?.(`${API_URL}${path}`, body) ?? false
+    );
+  } catch {
+    return false;
+  }
 }

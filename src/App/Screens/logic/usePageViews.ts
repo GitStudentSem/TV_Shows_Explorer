@@ -1,12 +1,7 @@
 import { useEffect, useRef } from "react";
 import { createPath, type Location } from "react-router";
-import type { AnalyticsEvent } from "@/lib/api";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
+import { type PageViewChannel, recordPageView } from "./utils/recordPageView";
 
-type PageViewChannel = Extract<
-  AnalyticsEvent,
-  { type: "page_viewed" }
->["payload"]["channel"];
 type PageView = { channel: PageViewChannel; occurredAt: number };
 
 export function usePageViews(
@@ -30,10 +25,7 @@ export function usePageViews(
     const views = pending.current;
     pending.current = [];
     for (const view of views) {
-      void recordAnalyticsEvent(
-        { type: "page_viewed", payload: { channel: view.channel } },
-        view.occurredAt,
-      );
+      recordPageView(view.channel, view.occurredAt);
     }
   }, [channel, entry, isCheckingSession]);
 }

@@ -8,7 +8,7 @@ export function Loading() {
       <p className={styles.note} aria-hidden="true">
         Ловим сигнал…
       </p>
-      <ShowSlots shows={[]} />
+      <ShowSlots />
     </div>
   );
 }

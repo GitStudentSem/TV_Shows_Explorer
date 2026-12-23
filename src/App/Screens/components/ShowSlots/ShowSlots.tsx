@@ -10,12 +10,12 @@ import type { ShowSlotsProps } from "./types/ShowSlotsProps";
  * показывает рябь: так выглядит и загрузка, и неполная последняя страница.
  */
 export const ShowSlots = observer(function ShowSlots(props: ShowSlotsProps) {
-  const { shows, emptySlotKeys, cardVariant } = usePresenter(props);
+  const { cards, emptySlotKeys } = usePresenter(props);
 
   return (
     <ul className={styles.slots}>
-      {shows.map((show) => (
-        <ShowCard key={show.id} show={show} variant={cardVariant} />
+      {cards.map((card) => (
+        <ShowCard key={card.show.id} {...card} />
       ))}
       {emptySlotKeys.map((key) => (
         <Noise key={key} />

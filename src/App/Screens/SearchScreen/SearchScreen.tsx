@@ -38,7 +38,7 @@ export const SearchScreen = observer(function SearchScreen(
           <p className={styles.count} role="status">
             Найдено: {foundCount}
           </p>
-          <ShowSlots shows={visibleShows} />
+          <ShowSlots shows={visibleShows} channel="search" />
         </>
       )}
     </div>

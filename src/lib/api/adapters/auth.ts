@@ -1,5 +1,6 @@
 import { request } from "../core/client";
 import { clearToken, getToken, saveToken } from "../core/token";
+import { flushAnalyticsEvents } from "./analyticsQueue";
 
 /** Кто вошёл. Токен сюда не входит: он деталь модуля API. */
 export interface CurrentUser {
@@ -30,6 +31,7 @@ export function fetchMe(): Promise<CurrentUser> {
 
 /** Выйти. Локально токен стираем в любом случае, даже если сервер недоступен. */
 export async function postLogout(): Promise<void> {
+  flushAnalyticsEvents();
   try {
     await request<void>("/api/auth/logout", { method: "POST" });
   } finally {

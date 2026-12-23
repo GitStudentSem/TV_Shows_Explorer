@@ -39,7 +39,7 @@ export const FavoritesScreen = observer(function FavoritesScreen() {
       {hasShows && (
         <>
           <p className={styles.note}>{countText}</p>
-          <ShowSlots shows={shows} />
+          <ShowSlots shows={shows} channel="favorites" />
         </>
       )}
     </section>

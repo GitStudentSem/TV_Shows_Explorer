@@ -1,14 +1,10 @@
-import { useNavigate } from "react-router";
-import {
-  SETTINGS_PATHS,
-  useCurrentChannel,
-} from "@/App/Screens/logic/useChannels";
+import { useLocation, useNavigate } from "react-router";
 import { userStore } from "@/stores/UserStore";
 import { logout } from "./tasks/logout";
 
-export function usePresenter() {
+export function usePresenter(loginPath: string | null) {
   const navigate = useNavigate();
-  const { channel, location, settingsSection } = useCurrentChannel();
+  const { pathname } = useLocation();
   const { status, email } = userStore;
 
   return {
@@ -17,10 +13,7 @@ export function usePresenter() {
     isAuthorized: status === "authorized",
     email: email ?? "",
     handleLogin: () => {
-      if (channel === "login" || settingsSection === "login") return;
-      const loginPath =
-        channel === "settings" ? SETTINGS_PATHS.login : "/login";
-      navigate(loginPath, { state: { from: location.pathname } });
+      if (loginPath) navigate(loginPath, { state: { from: pathname } });
     },
     handleLogout: logout,
   };

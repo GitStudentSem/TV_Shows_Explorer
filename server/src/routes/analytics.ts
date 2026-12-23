@@ -6,7 +6,12 @@ import { recordAnalyticsEvent } from "../tasks/recordAnalyticsEvent.ts";
 import { readToken, requireUser } from "./requireUser.ts";
 
 export const analyticsRouter = Router();
-const parseJson = json({ strict: false });
+const parseJson = json({
+  strict: false,
+  // A string sent via Beacon has the text/plain media type.
+  type: ["application/json", "text/plain"],
+  limit: "64kb",
+});
 
 analyticsRouter.use(
   "/subjects",

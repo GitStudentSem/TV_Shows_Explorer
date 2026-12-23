@@ -1,6 +1,6 @@
 import { observer } from "mobx-react-lite";
 import { LoginPrompt } from "@/App/Screens/components/LoginPrompt/LoginPrompt";
-import { SETTINGS_PATHS } from "@/App/Screens/logic/useChannels";
+import { SETTINGS_PATHS } from "@/constants/routes";
 import styles from "./FeatureFlagsPanel.module.css";
 import { FlagToggle } from "./FlagToggle/FlagToggle";
 import { usePresenter } from "./logic/usePresenter";

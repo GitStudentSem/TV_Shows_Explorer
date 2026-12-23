@@ -3,8 +3,8 @@ import { favoritesPageStore } from "@/stores/FavoritesPageStore";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { userStore } from "@/stores/UserStore";
 import { loadFavoritesPage } from "@/tasks/loadFavoritesPage";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import { openFavorites } from "./tasks/openFavorites";
+import { recordLoadRetry } from "./utils/recordLoadRetry";
 
 export function usePresenter() {
   // Канал включили — показываем его первую страницу.
@@ -27,10 +27,7 @@ export function usePresenter() {
     countText: `Сериалов: ${favoritesStore.count}`,
     shows: result.shows,
     retry: () => {
-      void recordAnalyticsEvent({
-        type: "load_retried",
-        payload: { channel: "favorites" },
-      });
+      recordLoadRetry();
       return loadFavoritesPage();
     },
   };

@@ -1,19 +1,15 @@
+import { Route, Routes } from "react-router";
+import { SETTINGS_PATHS } from "@/constants/routes";
 import { LoginForm } from "../components/LoginForm/LoginForm";
 import { TvButton } from "../components/TvButton/TvButton";
-import { SETTINGS_PATHS } from "../logic/useChannels";
 import { AnalyticsPanel } from "./AnalyticsPanel/AnalyticsPanel";
 import { FeatureFlagsPanel } from "./FeatureFlagsPanel/FeatureFlagsPanel";
 import { usePresenter } from "./logic/usePresenter";
 import styles from "./SettingsScreen.module.css";
 
 export function SettingsScreen() {
-  const {
-    isFlagsOpen,
-    isAnalyticsOpen,
-    isLoginOpen,
-    openFlags,
-    openAnalytics,
-  } = usePresenter();
+  const { isFlagsOpen, isAnalyticsOpen, openFlags, openAnalytics } =
+    usePresenter();
 
   return (
     <section className={styles.screen} aria-labelledby="settings-title">
@@ -25,9 +21,19 @@ export function SettingsScreen() {
           Аналитика
         </TvButton>
       </nav>
-      {isFlagsOpen && <FeatureFlagsPanel />}
-      {isAnalyticsOpen && <AnalyticsPanel />}
-      {isLoginOpen && <LoginForm defaultReturnTo={SETTINGS_PATHS.index} />}
+      <Routes>
+        <Route path={SETTINGS_PATHS.flags} element={<FeatureFlagsPanel />} />
+        <Route path={SETTINGS_PATHS.analytics} element={<AnalyticsPanel />} />
+        <Route
+          path={SETTINGS_PATHS.analyticsAlias}
+          element={<AnalyticsPanel />}
+        />
+        <Route
+          path={SETTINGS_PATHS.login}
+          element={<LoginForm defaultReturnTo={SETTINGS_PATHS.index} />}
+        />
+        <Route path={SETTINGS_PATHS.index} element={null} />
+      </Routes>
     </section>
   );
 }

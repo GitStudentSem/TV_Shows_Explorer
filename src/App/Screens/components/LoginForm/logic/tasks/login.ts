@@ -1,7 +1,7 @@
 import { type ApiErrorCode, postLogin, toApiErrorCode } from "@/lib/api";
 import { userStore } from "@/stores/UserStore";
 import { loadFavoriteIds } from "@/tasks/loadFavoriteIds";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
+import { recordLoginSubmit } from "../utils/recordLoginSubmit";
 
 /** invalid-email — сценарный код: в языке входа «плохой запрос» означает «плохой email». */
 export type LoginErrorCode = ApiErrorCode | "invalid-email";
@@ -12,7 +12,7 @@ export interface LoginResult {
 
 /** Войти по email и загрузить избранное этого пользователя. */
 export async function login(email: string): Promise<LoginResult> {
-  void recordAnalyticsEvent({ type: "login_submitted", payload: {} });
+  recordLoginSubmit();
   try {
     const user = await postLogin(email);
     userStore.setUser(user.email);

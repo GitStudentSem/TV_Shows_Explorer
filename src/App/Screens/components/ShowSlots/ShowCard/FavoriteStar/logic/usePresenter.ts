@@ -4,8 +4,8 @@ import type { Show } from "@/lib/api";
 import { favoritesStore } from "@/stores/FavoritesStore";
 import { toastStore } from "@/stores/ToastStore";
 import { userStore } from "@/stores/UserStore";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import { toggleFavorite } from "./tasks/toggleFavorite";
+import { recordFavoriteClick } from "./utils/recordFavoriteClick";
 
 export function usePresenter(show: Show) {
   // Запрос одного клика нужен только этой звёздочке — локальное состояние (7.5).
@@ -19,14 +19,7 @@ export function usePresenter(show: Show) {
     // Пока сервер не ответил, повторные клики игнорируем: иначе откат одного
     // запроса перепутается с результатом другого.
     if (isPending) return;
-    void recordAnalyticsEvent({
-      type: "favorite_clicked",
-      payload: {
-        showId: show.id,
-        action: isFavorite ? "remove" : "add",
-        requiresLogin: !isAuthorized,
-      },
-    });
+    recordFavoriteClick(show.id, isFavorite, isAuthorized);
     // Гостя ведём на вход. Это навигация, поэтому она в Presenter, а не в задаче (1.6).
     if (!isAuthorized) return navigate("/login");
     setIsPending(true);

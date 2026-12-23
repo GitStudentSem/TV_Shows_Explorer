@@ -5,7 +5,8 @@ import { Poster } from "./Poster/Poster";
 import styles from "./ShowCard.module.css";
 import type { ShowCardProps } from "./types/ShowCardProps";
 
-export function ShowCard({ show, variant }: ShowCardProps) {
+export function ShowCard(props: ShowCardProps) {
+  const { show } = props;
   const {
     cardClassName,
     name,
@@ -20,7 +21,7 @@ export function ShowCard({ show, variant }: ShowCardProps) {
     hasGenres,
     summary,
     hasSummary,
-  } = usePresenter({ show, variant });
+  } = usePresenter(props);
 
   return (
     <li>

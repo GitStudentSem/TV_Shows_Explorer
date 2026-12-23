@@ -20,6 +20,7 @@ import { TvScreen } from "./TvScreen/TvScreen";
 export const Screens = observer(function Screens() {
   const {
     isWarmingUp,
+    loginPath,
     isSearchOpen,
     isFavoritesOpen,
     isFavoritesLoading,
@@ -33,7 +34,7 @@ export const Screens = observer(function Screens() {
   return (
     <main className={styles.tv}>
       <FeatureFlagsSync />
-      <Header />
+      <Header loginPath={loginPath} />
       <ControlPanel
         isFavoritesOpen={isFavoritesOpen}
         isLoginOpen={isLoginOpen}

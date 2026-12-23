@@ -1,7 +1,7 @@
 import { observer } from "mobx-react-lite";
 import { Loading } from "@/App/Screens/components/Loading/Loading";
 import { LoginPrompt } from "@/App/Screens/components/LoginPrompt/LoginPrompt";
-import { SETTINGS_PATHS } from "@/App/Screens/logic/useChannels";
+import { SETTINGS_PATHS } from "@/constants/routes";
 import { AnalyticsReport } from "./AnalyticsReport/AnalyticsReport";
 import { usePresenter } from "./logic/usePresenter";
 

@@ -1,47 +1,42 @@
-import { useLocation, useNavigate } from "react-router";
+import { matchRoutes, useLocation, useNavigate } from "react-router";
+import { SETTINGS_PATHS } from "@/constants/routes";
+import type { PageViewChannel } from "./utils/recordPageView";
 
-type Channel = "search" | "favorites" | "login" | "settings";
-type SettingsSection = "flags" | "analytics" | "login";
-
-export const SETTINGS_PATHS = {
-  index: "/settings",
-  flags: "/settings/flags",
-  analytics: "/settings/analytics",
-  login: "/settings/login",
-} as const;
-
-const CHANNEL_BY_PATH: Record<string, Channel> = {
-  "/": "search",
-  "/favorites": "favorites",
-  "/login": "login",
-  [SETTINGS_PATHS.index]: "settings",
+type ScreenRoute = {
+  path: string;
+  channel: "favorites" | "login" | "settings";
+  viewedChannel?: PageViewChannel;
 };
 
-const SETTINGS_SECTION_BY_PATH: Partial<Record<string, SettingsSection>> = {
-  [SETTINGS_PATHS.flags]: "flags",
-  [SETTINGS_PATHS.analytics]: "analytics",
-  [SETTINGS_PATHS.login]: "login",
-  "/analytics": "analytics",
-};
-
-/** Какой канал на экране, решает адрес. Неизвестный адрес — поиск. */
-export function useCurrentChannel() {
-  const location = useLocation();
-  const settingsSection = SETTINGS_SECTION_BY_PATH[location.pathname];
-  const channel = settingsSection
-    ? "settings"
-    : (CHANNEL_BY_PATH[location.pathname] ?? "search");
-  return { channel, location, settingsSection };
-}
+const routes: ScreenRoute[] = [
+  { path: "/favorites", channel: "favorites" },
+  { path: "/login", channel: "login" },
+  { path: SETTINGS_PATHS.index, channel: "settings" },
+  { path: SETTINGS_PATHS.flags, channel: "settings" },
+  {
+    path: SETTINGS_PATHS.analytics,
+    channel: "settings",
+    viewedChannel: "analytics",
+  },
+  {
+    path: SETTINGS_PATHS.analyticsAlias,
+    channel: "settings",
+    viewedChannel: "analytics",
+  },
+  { path: SETTINGS_PATHS.login, channel: "settings", viewedChannel: "login" },
+];
 
 export function useChannel() {
-  const { channel, location, settingsSection } = useCurrentChannel();
+  const location = useLocation();
   const navigate = useNavigate();
+  const route = matchRoutes(routes, location)?.[0]?.route;
+  const channel = route?.channel ?? ("search" as const);
+  const viewedChannel = route?.viewedChannel ?? channel;
 
   return {
     channel,
     location,
-    settingsSection,
+    viewedChannel,
     toggleFavorites: () =>
       navigate(
         channel === "favorites" || channel === "login" ? "/" : "/favorites",

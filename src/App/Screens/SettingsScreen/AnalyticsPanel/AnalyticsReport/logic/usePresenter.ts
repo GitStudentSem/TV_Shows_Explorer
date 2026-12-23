@@ -1,20 +1,34 @@
-import { useCallback, useEffect, useState } from "react";
-import { abortFetchAnalyticsSubjects } from "@/lib/api";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { type ApiErrorCode, abortFetchAnalyticsSubjects } from "@/lib/api";
 import { loadAnalyticsSubjects } from "./tasks/loadAnalyticsSubjects";
 import { useAnalyticsHistory } from "./useAnalyticsHistory";
 import { formatAnalyticsEvent } from "./utils/formatAnalyticsEvent";
+import {
+  formatAnalyticsSubjects,
+  getAnalyticsSubjectRows,
+} from "./utils/formatAnalyticsSubjects";
 import { formatAnalyticsTime } from "./utils/formatAnalyticsTime";
 import { getAnalyticsErrorText } from "./utils/getAnalyticsErrorText";
+import { getHistoryStatusText } from "./utils/getHistoryStatusText";
+
+type SubjectsResult =
+  | { error: null; subjects: ReturnType<typeof formatAnalyticsSubjects> }
+  | { error: ApiErrorCode }
+  | null;
 
 export function usePresenter() {
-  const [subjectsResult, setSubjectsResult] =
-    useState<Awaited<ReturnType<typeof loadAnalyticsSubjects>>>(null);
+  const [subjectsResult, setSubjectsResult] = useState<SubjectsResult>(null);
   const { selection, selectSubject, retryHistory } = useAnalyticsHistory();
 
   const retrySubjects = useCallback(async () => {
     setSubjectsResult(null);
     const result = await loadAnalyticsSubjects();
-    if (result !== null) setSubjectsResult(result);
+    if (result === null) return;
+    setSubjectsResult(
+      result.error === null
+        ? { error: null, subjects: formatAnalyticsSubjects(result.subjects) }
+        : result,
+    );
   }, []);
   useEffect(() => {
     void retrySubjects();
@@ -22,34 +36,27 @@ export function usePresenter() {
   }, [retrySubjects]);
 
   const hasSubjects = subjectsResult?.error === null;
-  const subjects = hasSubjects ? subjectsResult.subjects : [];
-  const isLoadingHistory = selection?.status === "loading";
+  const selectedSubjectId = selection?.subjectId;
+  const subjects = useMemo(
+    () =>
+      getAnalyticsSubjectRows(
+        subjectsResult?.error === null ? subjectsResult.subjects : [],
+        selectedSubjectId,
+        selectSubject,
+      ),
+    [subjectsResult, selectedSubjectId, selectSubject],
+  );
   const historyErrorText = getAnalyticsErrorText(
     selection?.status === "error" ? selection.error : null,
   );
   const events = selection?.status === "ready" ? selection.events : [];
-  let historyStatusText = "";
-  if (!selection) {
-    historyStatusText = "Выберите участника, чтобы посмотреть историю.";
-  } else if (isLoadingHistory) {
-    historyStatusText = "Загружаем историю…";
-  } else if (selection.status === "ready" && events.length === 0) {
-    historyStatusText = "В этой группе пока нет событий.";
-  }
-
   return {
     hasSubjects,
     isLoadingSubjects: subjectsResult === null,
     subjectsErrorText: getAnalyticsErrorText(subjectsResult?.error ?? null),
     retrySubjects,
-    subjects: subjects.map(({ id, label, eventCount }) => ({
-      id,
-      label,
-      eventCountText: `Событий — ${eventCount}`,
-      isSelected: id === selection?.subjectId,
-      handleClick: () => selectSubject(id),
-    })),
-    historyStatusText,
+    subjects,
+    historyStatusText: getHistoryStatusText(selection),
     historyErrorText,
     retryHistory,
     hasEvents: events.length > 0,

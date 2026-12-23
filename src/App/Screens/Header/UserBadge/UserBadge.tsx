@@ -1,9 +1,12 @@
 import { observer } from "mobx-react-lite";
 import { TvButton } from "@/App/Screens/components/TvButton/TvButton";
 import { usePresenter } from "./logic/usePresenter";
+import type { UserBadgeProps } from "./types/UserBadgeProps";
 import styles from "./UserBadge.module.css";
 
-export const UserBadge = observer(function UserBadge() {
+export const UserBadge = observer(function UserBadge({
+  loginPath,
+}: UserBadgeProps) {
   const {
     isChecking,
     isGuest,
@@ -11,7 +14,7 @@ export const UserBadge = observer(function UserBadge() {
     email,
     handleLogin,
     handleLogout,
-  } = usePresenter();
+  } = usePresenter(loginPath);
 
   return (
     <div className={styles.badge}>

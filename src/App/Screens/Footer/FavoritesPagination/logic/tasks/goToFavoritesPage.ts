@@ -3,7 +3,7 @@ import {
   type LoadFavoritesPageResult,
   loadFavoritesPage,
 } from "@/tasks/loadFavoritesPage";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
+import { recordPageChange } from "../utils/recordPageChange";
 
 /**
  * Перейти на страницу избранного. Номер за пределами прижимаем к краю.
@@ -17,9 +17,6 @@ export async function goToFavoritesPage(
   if (to === from) return { error: null };
 
   favoritesPageStore.setPage(to);
-  void recordAnalyticsEvent({
-    type: "page_changed",
-    payload: { channel: "favorites", from, to },
-  });
+  recordPageChange(from, to);
   return loadFavoritesPage();
 }

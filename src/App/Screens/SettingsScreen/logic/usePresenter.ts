@@ -1,19 +1,17 @@
-import { useNavigate } from "react-router";
-import {
-  SETTINGS_PATHS,
-  useCurrentChannel,
-} from "@/App/Screens/logic/useChannels";
+import { useMatch, useNavigate } from "react-router";
+import { SETTINGS_PATHS } from "@/constants/routes";
 
 export function usePresenter() {
-  const { settingsSection } = useCurrentChannel();
   const navigate = useNavigate();
-  const isFlagsOpen = settingsSection === "flags";
-  const isAnalyticsOpen = settingsSection === "analytics";
+  const isFlagsOpen = useMatch(SETTINGS_PATHS.flags) !== null;
+  const analyticsMatch = useMatch(SETTINGS_PATHS.analytics);
+  const analyticsAliasMatch = useMatch(SETTINGS_PATHS.analyticsAlias);
+  const isAnalyticsOpen =
+    analyticsMatch !== null || analyticsAliasMatch !== null;
 
   return {
     isFlagsOpen,
     isAnalyticsOpen,
-    isLoginOpen: settingsSection === "login",
     openFlags: () => {
       if (!isFlagsOpen) navigate(SETTINGS_PATHS.flags);
     },

@@ -1,7 +1,6 @@
 export {
   type AnalyticsEvent,
   getSearchLengthRange,
-  postAnalyticsEvent,
 } from "./adapters/analytics";
 export {
   type AnalyticsHistoryEvent,
@@ -11,6 +10,7 @@ export {
   fetchAnalyticsHistory,
   fetchAnalyticsSubjects,
 } from "./adapters/analyticsHistory";
+export { enqueueAnalyticsEvent } from "./adapters/analyticsQueue";
 export { fetchMe, hasToken, postLogin, postLogout } from "./adapters/auth";
 export {
   deleteFavorite,

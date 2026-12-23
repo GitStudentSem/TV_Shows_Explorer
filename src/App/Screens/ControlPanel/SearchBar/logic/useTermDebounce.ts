@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
-import { getSearchLengthRange } from "@/lib/api";
 import { searchStore } from "@/stores/SearchStore";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
-import { type SearchTrigger, searchByTerm } from "./tasks/searchByTerm";
+import { searchByTerm } from "./tasks/searchByTerm";
+import {
+  recordSearchClear,
+  recordSearchInputChange,
+  type SearchTrigger,
+} from "./utils/recordSearchEvent";
 
 const DEBOUNCE_MS = 370;
 
@@ -16,10 +19,7 @@ export function useTermDebounce() {
   const applyQuery = (query: string, trigger: SearchTrigger) => {
     const term = query.trim();
     if (term && (query !== appliedQuery.current || term !== searchStore.term)) {
-      void recordAnalyticsEvent({
-        type: "search_input_changed",
-        payload: { lengthRange: getSearchLengthRange(query.length) },
-      });
+      recordSearchInputChange(query.length);
     }
     appliedQuery.current = query;
     void searchByTerm(term, trigger);
@@ -33,7 +33,7 @@ export function useTermDebounce() {
       clearTimeout(timer.current);
       if (!query.trim()) {
         if (previousQuery.trim()) {
-          void recordAnalyticsEvent({ type: "search_cleared", payload: {} });
+          recordSearchClear();
         }
         applyQuery(query, "debounce");
         return;

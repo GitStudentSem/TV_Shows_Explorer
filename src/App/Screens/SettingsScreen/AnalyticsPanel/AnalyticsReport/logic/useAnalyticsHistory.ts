@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   type AnalyticsHistoryEvent,
   type ApiErrorCode,
@@ -6,7 +6,7 @@ import {
 } from "@/lib/api";
 import { loadAnalyticsHistory } from "./tasks/loadAnalyticsHistory";
 
-type Selection = { subjectId: string } & (
+export type Selection = { subjectId: string } & (
   | { status: "loading" }
   | { status: "ready"; events: AnalyticsHistoryEvent[] }
   | { status: "error"; error: ApiErrorCode }
@@ -16,7 +16,7 @@ export function useAnalyticsHistory() {
   const [selection, setSelection] = useState<Selection | null>(null);
   useEffect(() => abortFetchAnalyticsHistory, []);
 
-  async function loadHistory(subjectId: string) {
+  const loadHistory = useCallback(async (subjectId: string) => {
     setSelection({ subjectId, status: "loading" });
     const result = await loadAnalyticsHistory(subjectId);
     if (result === null) return;
@@ -26,13 +26,18 @@ export function useAnalyticsHistory() {
     } else {
       setSelection({ subjectId, status: "ready", events: result.events });
     }
-  }
+  }, []);
+  const selectedSubjectId = selection?.subjectId;
+  const selectSubject = useCallback(
+    (subjectId: string) => {
+      if (subjectId !== selectedSubjectId) void loadHistory(subjectId);
+    },
+    [loadHistory, selectedSubjectId],
+  );
 
   return {
     selection,
-    selectSubject: (subjectId: string) => {
-      if (subjectId !== selection?.subjectId) void loadHistory(subjectId);
-    },
+    selectSubject,
     retryHistory: () => {
       if (selection?.status === "error") void loadHistory(selection.subjectId);
     },

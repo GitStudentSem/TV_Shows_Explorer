@@ -1,9 +1,9 @@
-import { getSearchLengthRange } from "@/lib/api";
 import { searchStore } from "@/stores/SearchStore";
 import { type LoadShowsResult, loadShows } from "@/tasks/loadShows";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
-
-export type SearchTrigger = "debounce" | "submit";
+import {
+  recordSearchStart,
+  type SearchTrigger,
+} from "../utils/recordSearchEvent";
 
 /**
  * Искать по новому запросу. Жанр и страница от прошлой выдачи больше не имеют
@@ -17,10 +17,7 @@ export async function searchByTerm(
   if (isSameTerm && searchStore.status !== "error") return { error: null };
 
   if (term) {
-    void recordAnalyticsEvent({
-      type: "search_started",
-      payload: { trigger, lengthRange: getSearchLengthRange(term.length) },
-    });
+    recordSearchStart(term.length, trigger);
   }
   searchStore.setTerm(term);
   searchStore.setGenre(null);

@@ -1,7 +1,7 @@
 import { searchStore } from "@/stores/SearchStore";
 import { loadShows } from "@/tasks/loadShows";
-import { recordAnalyticsEvent } from "@/tasks/recordAnalyticsEvent";
 import type { SearchScreenProps } from "../types/SearchScreenProps";
+import { recordLoadRetry } from "./utils/recordLoadRetry";
 
 export function usePresenter({ isWarmingUp }: SearchScreenProps) {
   const { isSearching, status, result, searchedTerm, error } = searchStore;
@@ -20,10 +20,7 @@ export function usePresenter({ isWarmingUp }: SearchScreenProps) {
     isError: isOn && isError,
     error,
     retry: () => {
-      void recordAnalyticsEvent({
-        type: "load_retried",
-        payload: { channel: "search" },
-      });
+      recordLoadRetry();
       return loadShows();
     },
     isEmpty: isOn && hasSearched && !hasShows,
