@@ -21,7 +21,11 @@ const STATUS_CODE: Partial<Record<number, ApiErrorCode>> = {
   429: "rate-limit",
 };
 
-type RequestSession = "default" | "preserve" | "omit";
+type RequestSession =
+  | "default"
+  | "preserve"
+  | "omit"
+  | { isCurrent: () => boolean };
 
 export class ApiError extends Error {
   readonly code: ApiErrorCode;
@@ -65,12 +69,12 @@ export async function request<T>(
   }
 
   if (!response.ok) {
-    // Сервер не знает этот токен: хранить его дальше бессмысленно.
-    // Стираем, только если за время запроса не появился новый (вошли заново).
+    // Стираем токен, пока он совпадает с токеном запроса и ответ актуален.
     if (
       response.status === 401 &&
-      session === "default" &&
-      getToken() === token
+      getToken() === token &&
+      (session === "default" ||
+        (typeof session === "object" && session.isCurrent()))
     ) {
       clearToken();
     }

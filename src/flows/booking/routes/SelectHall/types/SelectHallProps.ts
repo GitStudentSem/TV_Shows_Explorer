@@ -1,4 +1,3 @@
 export interface SelectHallProps {
-  showId: number;
-  onReturnToCatalog: () => void;
+  onSelected: () => void;
 }

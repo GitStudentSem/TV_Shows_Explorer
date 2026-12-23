@@ -1,6 +1,8 @@
-const BOOKING_STEPS = ["hall", "session", "seat", "summary"] as const;
+import { parsePath } from "react-router";
 
-type BookingStep = (typeof BOOKING_STEPS)[number];
+export const BOOKING_STEPS = ["hall", "session", "seat", "summary"] as const;
+
+export type BookingStep = (typeof BOOKING_STEPS)[number];
 
 export interface BookingRoute {
   showId: number;
@@ -20,4 +22,13 @@ export function parseBookingPath(path: string): BookingRoute | null {
   if (!Number.isSafeInteger(showId) || showId <= 0 || !step) return null;
 
   return { showId, step };
+}
+
+// The hash changes before HashRouter commits a pending navigation.
+export function isBookingLocation(showId: number, step?: BookingStep): boolean {
+  const { pathname } = parsePath(window.location.hash.slice(1));
+  const route = parseBookingPath(pathname ?? "");
+  return (
+    route?.showId === showId && (step === undefined || route.step === step)
+  );
 }

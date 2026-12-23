@@ -33,6 +33,7 @@ export function usePresenter() {
     isLoginOpen: channel === "login",
     isSettingsOpen: channel === "settings",
     bookingRoute,
+    bookingKey: bookingRoute && `${userStore.revision}:${bookingRoute.showId}`,
     isUpcomingShowsOpen: channel === "upcoming-shows",
     toggleFavorites,
     toggleSettings,

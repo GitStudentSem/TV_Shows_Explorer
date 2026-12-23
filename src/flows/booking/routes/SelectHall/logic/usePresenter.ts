@@ -1,35 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { bookingStore } from "~/flows/booking/stores/BookingStore";
 import type { SelectHallProps } from "../types/SelectHallProps";
-import { loadBookingOptions } from "./tasks/loadBookingOptions";
-import { getBookingUnavailableTitle } from "./utils/getBookingUnavailableTitle";
+import { selectHall } from "./tasks/selectHall";
 
-type LoadResult = Awaited<ReturnType<typeof loadBookingOptions>>;
-
-export function usePresenter({ showId, onReturnToCatalog }: SelectHallProps) {
-  const [result, setResult] = useState<LoadResult | null>(null);
-  const latestAttempt = useRef(0);
-
-  const load = useCallback(async () => {
-    const attempt = ++latestAttempt.current;
-    setResult(null);
-    const result = await loadBookingOptions(showId);
-    if (latestAttempt.current === attempt) setResult(result);
-  }, [showId]);
-
-  useEffect(() => {
-    void load();
-    return () => {
-      latestAttempt.current += 1;
-    };
-  }, [load]);
-
-  const error = result?.error ?? null;
+export function usePresenter({ onSelected }: SelectHallProps) {
   return {
-    isLoading: result === null,
-    showName: result?.error === null ? result.options.show.name : "",
-    unavailableTitle: getBookingUnavailableTitle(error),
-    error,
-    returnToCatalog: onReturnToCatalog,
-    retry: load,
+    showName: bookingStore.options?.show.name,
+    choices: bookingStore.halls.map(({ id, name }) => ({
+      id,
+      label: name,
+      isSelected: id === bookingStore.selection.hallId,
+      onClick: () => {
+        if (selectHall(id)) onSelected();
+      },
+    })),
   };
 }

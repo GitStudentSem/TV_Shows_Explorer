@@ -1,0 +1,14 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.choices button {
+  text-align: left;
+}
+
+.choices button[aria-pressed="true"]:enabled {
+  background: var(--teal);
+}

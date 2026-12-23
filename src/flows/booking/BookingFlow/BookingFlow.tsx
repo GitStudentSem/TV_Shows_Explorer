@@ -1,9 +1,14 @@
 import { observer } from "mobx-react-lite";
 import { Loading } from "~/components/Loading/Loading";
 import { LoginPrompt } from "~/components/LoginPrompt/LoginPrompt";
+import { NoSignal } from "~/components/NoSignal/NoSignal";
 import { OffAir } from "~/components/OffAir/OffAir";
+import { BookingSummary } from "~/flows/booking/routes/BookingSummary/BookingSummary";
 import { SelectHall } from "~/flows/booking/routes/SelectHall/SelectHall";
+import { SelectSeat } from "~/flows/booking/routes/SelectSeat/SelectSeat";
+import { SelectSession } from "~/flows/booking/routes/SelectSession/SelectSession";
 import { TvButton } from "~/ui-kit/TvButton/TvButton";
+import styles from "./BookingFlow.module.css";
 import { usePresenter } from "./logic/usePresenter";
 import type { BookingFlowProps } from "./types/BookingFlowProps";
 
@@ -11,19 +16,30 @@ export const BookingFlow = observer(function BookingFlow(
   props: BookingFlowProps,
 ) {
   const {
-    isLoading,
-    isUnavailable,
+    isAccessLoading,
     isGuest,
+    isLoading,
+    unavailableTitle,
+    isEmpty,
+    error,
+    activeStep,
+    headingRef,
+    title,
     hallPath,
     showId,
-    hallKey,
     returnToCatalog,
+    isFlowCurrent,
+    refresh,
+    goToHall,
+    goToSession,
+    goToSeat,
+    goToSummary,
   } = usePresenter(props);
 
-  if (isLoading) return <Loading />;
-  if (isUnavailable) {
+  if (isAccessLoading) return <Loading />;
+  if (unavailableTitle) {
     return (
-      <OffAir title="Покупка билетов сейчас недоступна" role="status">
+      <OffAir title={unavailableTitle} role="status">
         <TvButton onClick={returnToCatalog}>К каталогу</TvButton>
       </OffAir>
     );
@@ -31,12 +47,36 @@ export const BookingFlow = observer(function BookingFlow(
   if (isGuest) {
     return <LoginPrompt title="Войдите, чтобы купить билет" from={hallPath} />;
   }
+  if (isLoading) return <Loading />;
+  if (error) return <NoSignal error={error} onRetry={refresh} />;
+  if (isEmpty) {
+    return (
+      <OffAir title="Нет доступных вариантов" role="status">
+        <TvButton onClick={returnToCatalog}>К каталогу</TvButton>
+      </OffAir>
+    );
+  }
 
   return (
-    <SelectHall
-      key={hallKey}
-      showId={showId}
-      onReturnToCatalog={returnToCatalog}
-    />
+    <section className={styles.screen} aria-labelledby="booking-title">
+      <h2 id="booking-title" ref={headingRef} tabIndex={-1}>
+        {title}
+      </h2>
+      {activeStep === "hall" && <SelectHall onSelected={goToSession} />}
+      {activeStep === "session" && (
+        <SelectSession onBack={goToHall} onSelected={goToSeat} />
+      )}
+      {activeStep === "seat" && (
+        <SelectSeat onBack={goToSession} onSelected={goToSummary} />
+      )}
+      {activeStep === "summary" && (
+        <BookingSummary
+          showId={showId}
+          isFlowCurrent={isFlowCurrent}
+          onBack={goToSeat}
+          onRefresh={refresh}
+        />
+      )}
+    </section>
   );
 });

@@ -39,16 +39,32 @@ export interface Ticket {
   seat: BookingSeat;
 }
 
-export function fetchBookingOptions(showId: number): Promise<BookingOptions> {
-  return request<BookingOptions>(`/api/shows/${showId}/booking-options`);
+export function fetchBookingOptions(
+  showId: number,
+  isCurrent: () => boolean = () => true,
+): Promise<BookingOptions> {
+  return request<BookingOptions>(
+    `/api/shows/${showId}/booking-options`,
+    {},
+    {
+      isCurrent,
+    },
+  );
 }
 
-export function postTicket(ticket: TicketRequest): Promise<Ticket> {
-  return request<Ticket>("/api/tickets", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(ticket),
-  });
+export function postTicket(
+  ticket: TicketRequest,
+  isCurrent: () => boolean = () => true,
+): Promise<Ticket> {
+  return request<Ticket>(
+    "/api/tickets",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(ticket),
+    },
+    { isCurrent },
+  );
 }
 
 export async function fetchUpcomingTickets(): Promise<Ticket[]> {

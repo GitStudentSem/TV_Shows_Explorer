@@ -29,6 +29,7 @@ export const Screens = observer(function Screens() {
     isLoginOpen,
     isSettingsOpen,
     bookingRoute,
+    bookingKey,
     isUpcomingShowsOpen,
     toggleFavorites,
     toggleSettings,
@@ -51,7 +52,7 @@ export const Screens = observer(function Screens() {
         {isFavoritesVisible && <Favorites />}
         {isLoginOpen && <Login />}
         {isSettingsOpen && <Settings />}
-        {bookingRoute && <BookingFlow route={bookingRoute} />}
+        {bookingRoute && <BookingFlow key={bookingKey} route={bookingRoute} />}
         {isUpcomingShowsOpen && <UpcomingShows />}
       </TvScreen>
       <Footer
