@@ -1,5 +1,5 @@
 import { makeAutoObservable, observableRef } from "mobx";
-import type { ApiErrorCode, ShowsPage } from "../lib/api";
+import type { ApiErrorCode, ShowsPage } from "~/lib/api";
 
 export type SearchStatus = "idle" | "loading" | "success" | "error";
 

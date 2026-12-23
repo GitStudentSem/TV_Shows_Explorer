@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { searchShows } from "../tasks/searchShows/searchShows.ts";
+import { searchShows } from "../tasks/searchShows/index.ts";
 import { ERROR_STATUS } from "./errorStatus.ts";
 
 /** GET /api/shows?q=&genre=&page= — разбирает параметры и отдаёт результат задачи. */

@@ -3,9 +3,9 @@ import {
   fetchFavoritesPage,
   isAbortError,
   toApiErrorCode,
-} from "../lib/api";
-import { favoritesPageStore } from "../stores/FavoritesPageStore";
-import { userStore } from "../stores/UserStore";
+} from "~/lib/api";
+import { favoritesPageStore } from "~/stores/FavoritesPageStore";
+import { userStore } from "~/stores/UserStore";
 import { endSession } from "./endSession";
 
 export interface LoadFavoritesPageResult {
