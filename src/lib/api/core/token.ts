@@ -1,4 +1,4 @@
-import { STORAGE_NAMES } from "@/constants/storageNames";
+import { STORAGE_NAMES } from "~/constants/storageNames";
 
 /**
  * Токен сессии — деталь транспорта, его знает только модуль API (7.6).

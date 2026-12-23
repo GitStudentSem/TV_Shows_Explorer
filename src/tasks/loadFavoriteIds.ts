@@ -1,10 +1,6 @@
-import {
-  type ApiErrorCode,
-  fetchFavoriteIds,
-  toApiErrorCode,
-} from "../lib/api";
-import { favoritesStore } from "../stores/FavoritesStore";
-import { userStore } from "../stores/UserStore";
+import { type ApiErrorCode, fetchFavoriteIds, toApiErrorCode } from "~/lib/api";
+import { favoritesStore } from "~/stores/FavoritesStore";
+import { userStore } from "~/stores/UserStore";
 import { endSession } from "./endSession";
 
 export interface LoadFavoriteIdsResult {

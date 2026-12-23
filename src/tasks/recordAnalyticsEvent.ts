@@ -3,8 +3,8 @@ import {
   type ApiErrorCode,
   postAnalyticsEvent,
   toApiErrorCode,
-} from "../lib/api";
-import { userStore } from "../stores/UserStore";
+} from "~/lib/api";
+import { userStore } from "~/stores/UserStore";
 
 export async function recordAnalyticsEvent(
   event: AnalyticsEvent,

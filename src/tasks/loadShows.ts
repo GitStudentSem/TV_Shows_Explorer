@@ -4,8 +4,8 @@ import {
   fetchShows,
   isAbortError,
   toApiErrorCode,
-} from "../lib/api";
-import { searchStore } from "../stores/SearchStore";
+} from "~/lib/api";
+import { searchStore } from "~/stores/SearchStore";
 
 export interface LoadShowsResult {
   error: ApiErrorCode | null;
