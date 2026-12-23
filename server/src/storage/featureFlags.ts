@@ -1,4 +1,9 @@
-const featureFlags = new Map<string, boolean>([["show-card-redesign", false]]);
+export const BOOKING_FLAG = "movie-ticket-booking";
+
+const featureFlags = new Map<string, boolean>([
+  ["show-card-redesign", false],
+  [BOOKING_FLAG, false],
+]);
 
 export function readFeatureFlags(): Record<string, boolean> {
   return Object.fromEntries(featureFlags);
